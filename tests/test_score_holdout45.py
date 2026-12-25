@@ -1,0 +1,76 @@
+import unittest
+from scripts.score_holdout45 import RANKS, summarize
+
+
+def sample():
+    result = []
+    for n in RANKS:
+        for j in range(5):
+            k = f"{n:02d}{j}"
+            d = dict(
+                hair="#333333", top="#222222", tie=False, short=False, skirt=False, glasses=False
+            )
+            result.append(
+                dict(
+                    code=k,
+                    sha256=k,
+                    pixels=k,
+                    rank=n,
+                    labels=["black black n y n n n"] * 3,
+                    v44=d,
+                    v45=d.copy(),
+                    info=dict(
+                        hair="black", top="black", framing="full", accessory="none", headwear="none"
+                    ),
+                    framing="full",
+                    votes=dict(v44=["yy"] * 3, v45=["yy"] * 3),
+                )
+            )
+    return result
+
+
+class TestCurrent(unittest.TestCase):
+    def test_paired_order_and_two_metrics(self):
+        rows = sample()
+        rows[0]["v44"]["top"] = "#EEEEEE"
+        rows[0]["votes"]["v44"] = ["yn"] * 3
+        rows[5]["labels"] = ["black black n y y n n"] * 3
+        rows[5]["v45"]["tie"] = True
+        score, grades = summarize(rows)
+        self.assertTrue(score["decision"]["accept"])
+        self.assertEqual(score["paired"]["all"]["v45"], [50, 50])
+        self.assertEqual(score["paired"]["all"]["v44"], [48, 50])
+        self.assertFalse(grades[0]["v44"]["top"])
+        self.assertEqual(score["paired"]["family_top"]["gained"], [rows[0]["code"]])
+        rows[10]["v45"]["top"] = "#FFFFFF"
+        score, _ = summarize(rows)
+        self.assertEqual(score["paired"]["family_top"]["lost"], [rows[10]["code"]])
+        self.assertEqual(score["paired"]["top"]["lost"], [])
+
+    def test_cannot_recount_and_missing_candidate(self):
+        rows = sample()
+        del rows[8]["v45"]
+        s, _ = summarize(rows)
+        self.assertFalse(s["decision"]["accept"])
+        self.assertEqual(s["candidate_errors"], [rows[8]["code"]])
+        rows[-1]["pixels"] = rows[0]["pixels"]
+        with self.assertRaises(ValueError):
+            summarize(rows)
+        rows = sample()
+        rows[3]["rank"] = 7
+        with self.assertRaises(ValueError):
+            summarize(rows)
+
+    def test_false_positive_reductions_alone_are_insufficient(self):
+        rows = sample()
+        for idx in (0, 5, 10):
+            rows[idx]["v44"]["short"] = True
+        score, _ = summarize(rows)
+        self.assertTrue(score["decision"]["previous_rule"])
+        self.assertFalse(score["decision"]["accept"])
+        rows[20]["labels"] = ["black black n y n n y"] * 3
+        rows[20]["v45"]["skirt"] = True
+        self.assertTrue(summarize(rows)[0]["decision"]["accept"])
+        rows[25]["labels"] = ["black black n y y n n"] * 3
+        rows[25]["v44"]["tie"] = True
+        self.assertFalse(summarize(rows)[0]["decision"]["accept"])

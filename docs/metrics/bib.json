@@ -1,0 +1,26 @@
+{
+ "actual": {
+  "H01": true,
+  "H02": false,
+  "H03": true,
+  "H04": false
+ },
+ "outputs": {
+  "H01": {
+   "detail": false,
+   "plus": true
+  },
+  "H02": {
+   "detail": false,
+   "plus": false
+  },
+  "H03": {
+   "detail": true,
+   "plus": true
+  },
+  "H04": {
+   "detail": false,
+   "plus": false
+  }
+ }
+}

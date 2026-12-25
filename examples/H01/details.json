@@ -1,0 +1,16 @@
+{
+  "reader": "6.6-auto",
+  "detail66": {
+    "bib": {
+      "canvas": "#444044",
+      "shirt": "#FAA47E",
+      "cuff": true
+    }
+  },
+  "uv": {
+    "colors": 89,
+    "base_gaps": 0,
+    "unused": 0,
+    "partial_outer": 0
+  }
+}

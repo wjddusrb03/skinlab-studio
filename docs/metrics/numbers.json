@@ -1,0 +1,26 @@
+{
+ "actual": {
+  "G01": "9",
+  "G02": "32",
+  "G03": null,
+  "G04": "8"
+ },
+ "outputs": {
+  "G01": {
+   "detail": null,
+   "kit": null
+  },
+  "G02": {
+   "detail": null,
+   "kit": null
+  },
+  "G03": {
+   "detail": null,
+   "kit": null
+  },
+  "G04": {
+   "detail": null,
+   "kit": null
+  }
+ }
+}

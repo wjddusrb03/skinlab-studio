@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skin Lab 3.6 · 스킨 작업실</title>
+<style>
+:root{font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;color:#183530;background:#f3f5f0;--line:#d4dfd9;--green:#006952;--soft:#e2efe8;--gray:#556c64;line-height:1.55}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all}
+main{width:min(1280px,96%);padding:0 18px 36px;margin:auto}
+header,nav,.row,.group,.actions,.brand,.view{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,nav,.row{justify-content:space-between}
+header{height:68px;border-bottom:1px solid var(--line);font-size:13px}
+.brand{font-size:15px;letter-spacing:2px;font-weight:900}
+.brand b{letter-spacing:0;color:var(--green)}
+.brand i{width:23px;height:23px;background:conic-gradient(#369b80 25%,#143f35 0 50%,#92c6a6 0 75%,#066955 0)}
+nav{margin:20px 0}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-1px}h2{font-size:16px;letter-spacing:-.6px}
+p,small,#message,#status{color:var(--gray);font-size:13px}
+button,select{border:1px solid var(--line);background:white;font:inherit;color:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:9px 12px;border-radius:9px;line-height:1.5}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],button.main{background:var(--green);border-color:var(--green);color:white}
+button:hover:not(:disabled),select:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #46aa8f;outline-offset:2px}
+.group{gap:5px}
+.group button{min-width:37px;padding:7px 9px;font-variant-numeric:tabular-nums}
+.group button.changed{box-shadow:inset 0 -3px #e49b43}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(315px,.92fr);gap:15px}
+.card{border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#fff;min-width:0}
+.head{min-height:63px;padding:12px 16px}
+.head select{max-width:100%;padding:7px 10px}
+.stage{display:grid;place-items:center;position:relative;height:clamp(330px,52vh,530px);overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#f7fcf7,#dfebe4);border-top:1px solid #edf0ed}
+.stage:after{content:"";position:absolute;inset:0;background-image:linear-gradient(#194a3610 1px,transparent 1px),linear-gradient(90deg,#194a3610 1px,transparent 1px);background-size:24px 24px;pointer-events:none;mask-image:linear-gradient(transparent 55%,#0008)}
+.stage img,.stage canvas{width:100%;height:100%;object-fit:contain;position:absolute;z-index:1}
+.stage img{background:white;padding:6px}
+.stage canvas{touch-action:none;cursor:grab;image-rendering:pixelated}
+.stage canvas:active{cursor:grabbing}
+.badge{font-size:12px;background:var(--soft);padding:5px 9px;color:var(--green);border-radius:8px;font-weight:700}
+#editor{padding:18px;display:flex;flex-direction:column;gap:10px}
+#portrait,#expressions{padding:11px 12px;background:#edf6ef;border:1px solid #c6dfd1;border-radius:12px}
+#portrait p,#expressions p{font-size:12px;margin-top:6px}
+#portrait strong,#expressions strong{font-size:14px}
+#heads{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:7px}
+#expressions{border-color:#96bfae}
+#faces{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:7px}
+#faces button{padding:9px 2px}
+#heads button{font-size:13px;padding:8px 1px}
+#editor h2{font-size:19px}
+#editor .presets{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+#editor .presets button:first-child:last-child{grid-column:1/-1}
+.presets button[aria-pressed=true]{background:var(--soft);color:var(--green)}
+#parts{display:grid;gap:7px;margin:3px 0}
+.tonebar{display:flex;gap:6px}.tonebar button{flex:1;padding:8px 2px}
+#pair{background:#e7f5ed;color:#005f47;border-color:#a4c7b6}
+#diff[aria-pressed=true]{background:#bc4867;border-color:#bc4867}
+#editor .presets button{padding:7px 4px}
+.line .group button{min-width:0;padding:7px 1px}
+#editor .line{grid-template-columns:58px 1fr}
+#editor .line .group{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+
+.line{display:grid;grid-template-columns:65px 1fr;align-items:center;gap:6px;font-size:14px}
+.line .group{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.line button{padding:8px 2px}
+#editor footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+#export{padding:13px;width:100%;font-size:15px;margin-top:10px}
+.actions{justify-content:space-between;margin:14px 0}
+.actions button{padding:8px 14px}
+.help{background:white;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.help p{padding-top:5px;line-height:1.8}
+summary{cursor:pointer;font-size:14px;font-weight:700}
+textarea{width:100%;font:inherit;font-size:13px;min-height:90px}
+#message{color:var(--green);font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:990px){
+.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#editor{grid-column:1/-1}
+#parts{grid-template-columns:1fr 1fr;gap:10px 22px}
+.stage{height:38vh;min-height:290px}
+#editor .presets{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:625px){
+main{width:100%;padding:0 12px 24px}
+header{height:50px}.brand{font-size:13px}.brand i{height:18px;width:18px}
+header small{font-size:11px}nav{margin:10px 0;gap:9px}
+h1{font-size:21px}h2{font-size:14px}
+#scenes button{padding:6px 7px;min-width:32px;font-size:12px}
+.columns{gap:8px}.card{border-radius:13px}
+.stage{height:30vh;min-height:204px;max-height:335px}
+.head{min-height:46px;padding:7px 8px;gap:4px}
+#leftTitle{display:none}.head select{font-size:12px;width:100%;padding:6px 2px}
+.badge{font-size:11px;padding:4px}
+#editor{padding:12px;gap:9px}
+#editor .presets{grid-template-columns:1fr 1fr}
+#parts{grid-template-columns:1fr;gap:6px}
+.line{font-size:13px}
+.line button,#editor .presets button{font-size:12px;padding:6px 3px}
+.actions button{padding:7px 10px}
+.view{gap:4px}.actions{margin:10px 0}
+}
+#grid{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.gridrow{display:grid;grid-template-columns:76px repeat(4,minmax(0,1fr));place-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid #e4ece7}
+.gridrow:last-child{border:none}
+.gridrow:first-child{font-size:13px;font-weight:700;padding:10px 12px;background:#e1efe7}
+.gridrow canvas{display:block;width:100%;max-width:176px;height:auto;image-rendering:pixelated}
+.gridrow button{background:var(--soft);color:var(--green);padding:6px 8px}
+.gridrow small{font-size:12px;text-align:center}
+@media(max-width:625px){
+ .gridrow{grid-template-columns:40px repeat(4,minmax(0,1fr));gap:3px;padding:5px}
+ .gridrow:first-child{font-size:11px;padding:7px 5px}
+ .gridrow button{font-size:12px}
+ .gridrow small{font-size:10px}
+}
+.gridrow button.pick{width:100%;display:flex;justify-content:center;background:#fff;padding:3px;border:2px solid transparent}
+.gridrow button.pick:hover{border-color:#9fc9bc}
+.gridrow button.pick[aria-pressed=true]{border-color:#007653;background:#e2f2eb}
+.gridrow img{max-width:100%;width:176px;aspect-ratio:1.39;object-fit:contain}
+#sheet .row{margin-bottom:10px}
+#overview[aria-pressed=false]{background:#116952;color:white}
+#garment{padding:12px;background:#eef6f0;border:1px solid #a4c7b6;border-radius:12px}
+#garment p,#tip{margin:6px 0;font-size:13px}
+#cloth{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+#cloth button{padding:9px 1px}
+#past{padding:5px 0}
+#past[open] summary{margin-bottom:8px}
+#sheet.clothing .gridrow img{aspect-ratio:1.2}
+.gridrow .still{width:100%;max-width:176px}
+.gridrow .still canvas{margin:auto}
+</style></head>
+<body><main>
+<header><div class="brand"><i></i>SKIN LAB <b>3.6</b></div><small>오프라인 스킨 작업실</small></header>
+<nav><h1 id="title">스킨 작업실</h1><div class="row"><select id="set" aria-label="원화 묶음"></select><div class="group" id="scenes"></div><button id="overview" aria-pressed="false">한눈에 보기</button></div></nav>
+<section id="sheet" hidden>
+<div class="row"><div class="group" id="modes"></div><div class="group"><button id="sheetCopy">선택 복사</button><button class="main" id="batch">이 묶음 ZIP 저장</button></div></div>
+<p id="tip"></p><div id="grid"></div>
+<p>번호를 누르면 개별 편집기로 돌아가요. ZIP에는 이 묶음의 현재 조합이 모두 저장됩니다.</p>
+</section>
+<div id="work">
+<div class="columns">
+<section class="card">
+<div class="row head"><h2 id="leftTitle">비교 대상</h2><select id="compare" aria-label="비교 대상"></select></div>
+<div class="stage"><img id="ref" alt="참고 원화"><canvas hidden id="left" width="336" height="448" aria-label="비교 스킨"></canvas></div>
+</section>
+<section class="card">
+<div class="row head"><h2>내 조합</h2><span id="model" class="badge"></span></div>
+<div class="stage"><canvas id="right" width="336" height="448" aria-label="현재 조합 3D 미리보기"></canvas></div>
+</section>
+<section class="card" id="editor">
+<div class="row"><h2>부위별 편집</h2><button id="undo">실행 취소</button></div>
+<section id="garment" hidden>
+<div class="row"><strong>상의 비교</strong><span class="badge">3.4</span></div>
+<div id="cloth"></div>
+<p>왼쪽은 기존 옷, 오른쪽은 고른 조합이에요. 드래그해서 뒷면도 확인해 보세요.</p>
+</section>
+<details id="past"><summary>얼굴과 머리 편집</summary>
+<div id="expressions" hidden>
+<div class="row"><strong>AI 얼굴 비교</strong><span class="badge">3.3</span></div>
+<div id="faces"></div>
+<p>선택한 머리에서 눈과 눈썹, 볼 주변을 다시 그린 두 후보예요. 안경과 수염이 있으면 차이가 작을 수 있어요.</p>
+</div>
+<div id="portrait" hidden>
+<div class="row"><strong>이전 머리 비교</strong><span class="badge">3.2</span></div>
+<div id="heads"></div>
+<p>왼쪽에는 3.2 적용 전의 머리가 나옵니다. 옷은 현재 조합을 유지해요.</p>
+</div>
+</details>
+<div id="presets" class="presets"></div>
+<p id="guide"></p>
+<div class="tonebar" id="tonebar"><button id="pair">명암 비교</button><button id="diff">바뀐 픽셀 표시</button></div>
+<div id="parts"></div>
+<footer><p id="foot">신발은 다리 아래 세 줄과 밑면을 바꿉니다. 강조 표시는 저장한 PNG에 들어가지 않아요.</p>
+<button id="export" class="main">게임용 PNG 저장</button></footer>
+</section>
+</div>
+<div class="actions">
+<div class="view"><div class="group" id="views"></div><button id="zoom">확대</button></div>
+<p id="status" aria-live="polite">스킨을 드래그하면 회전합니다.</p>
+<div class="group"><button id="pin">조합 확정</button><button id="copy">확정한 조합 복사</button></div>
+</div>
+<details class="help"><summary>사용법과 저장 범위</summary>
+<p>왼쪽의 비교 대상을 원화에서 다른 스킨으로 바꾸면 두 모델이 같은 각도로 회전해요. 스킨을 가로로 드래그하거나 보기 버튼을 사용하세요. 확대 버튼을 누르면 머리, 신발, 전신 순으로 바뀝니다.</p>
+<p>오른쪽에서 원하는 부위를 선택해 조합하세요. 선택할 수 없는 버튼은 그 부위가 앞 버전과 동일하다는 뜻입니다. 다리의 마지막 세 줄은 일괄적으로 신발에 포함하므로 긴 부츠나 바지 경계가 조금 어긋날 수 있어요. 저장한 파일은 펼쳐진 64 × 64 스킨입니다.</p>
+<p>선호 조합은 3.0과 맞춤 중 각 부위에서 더 많이 고른 버전을 사용합니다. 동률이거나 기록이 없으면 3.0을 사용합니다. 원화 추천은 CLIP으로 각 부위를 비교하고 선호 기록이 있을 때 작은 가산점을 반영한 실험 결과입니다.</p>
+<p>3.6 원화 보정은 볼과 턱을 피부색으로 이어 그립니다. 확인한 안대, 후드, 금색 테두리 등은 원화 설명에 따라 반영합니다. 배경과 분리된 전신 원화에서 머리색과 모자, 가로 줄무늬, 코트 자락, 양말 색을 확인합니다. 인식된 부위에만 적용됩니다.</p>
+<p>상의 비교에서 몸통만 또는 소매만 바꿀 수 있습니다. 3.4는 처음의 상의와 원화에서 계산한 후보입니다. 손은 팔 아래 두 줄과 밑면으로 정의합니다. 소매가 손을 가리거나 손목 위치가 다른 스킨에서는 경계가 어긋날 수 있습니다.</p>
+<p>AI 얼굴 비교는 정면 8×8에서 앞머리, 안경, 수염 등을 피한 영역만 생성합니다. 원화의 색과 인식한 정보를 참고합니다. 이전 머리가 있으면 별도로 골라 볼 수 있어요. 한눈에 보기에서는 선택한 얼굴에 초록색 테두리가 생깁니다.</p>
+<p>이전 머리 비교 버튼을 누르면 왼쪽에 처음 머리, 오른쪽에 선택한 머리가 확대돼요. 두 쪽 모두 현재 옷차림을 유지합니다. 정면은 인식한 색과 특징에 맞춰 픽셀을 배치합니다. AI는 처음 머리의 정면을 보고 다른 면의 색과 명암을 추정합니다. 머리카락이 가려졌거나 모자와 구분하기 어려우면 이 메뉴가 생략될 수 있어요.</p>
+<p>명암 비교를 누르면 왼쪽에는 확정본 또는 선호 조합, 오른쪽에는 그 옷의 앞면에만 AI 명암을 더한 결과가 나옵니다. 이미 AI 명암을 확정했다면 왼쪽에는 적용 전의 옷을 보여 줍니다. AI 열은 해당 결과에서 가져온 부위입니다. 다른 부분을 편집해도 AI 명암을 다시 계산하지 않습니다. 표시된 두 스킨에서 색이 달라진 곳을 분홍색으로 강조할 수 있습니다.</p>
+<p id="history"></p>
+<p>조합 확정은 현재 결과를 복사용 목록에 넣어요. 수정하면 확정이 해제됩니다. 기록은 이 브라우저에만 저장되고 외부로 전송되지 않아요. 파일의 위치나 브라우저 설정에 따라 이어하기가 제한될 수 있습니다.</p>
+</details>
+</div>
+<p id="message" aria-live="polite"></p>
+<textarea hidden readonly id="text" aria-label="조합 복사용 결과"></textarea>
+</main>
+<script>
+"use strict";
+const bundle=/*STUDIO*/null;
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const cases=bundle.cases,models=bundle.models
+for(const model of Object.values(models))model.index=decode(model.index)
+for(const c of cases){
+ c.layers=c.layers.map(decode)
+ c.portraits=(c.portraits||[]).map(decode)
+ c.faces=(c.faces||[]).map(decode)
+ c.outfits=(c.outfits||[]).map(decode)
+ if(c.signature)c.signature=decode(c.signature)
+}
+function mix(c,choice){
+ const out=new Uint8Array(16384),map=models[c.arm].index
+ for(let j=0;j<4096;j++){
+  const id=choice[map[j]],src=id===12?c.signature:id>=9?c.outfits[id-9]:id>=7?c.faces[id-7]:id>=4?c.portraits[id-4]:c.layers[id],p=j*4
+  for(let k=0;k<4;k++)out[p+k]=src[p+k]
+ }
+ return out
+}
+// Lossless RGBA export, including the RGB underneath fully transparent pixels.
+function crc32(bytes){
+ let crc=-1
+ for(const v of bytes){
+  crc^=v
+  for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)
+ }
+ return ~crc
+}
+function png(raw,w=64,h=64){
+ const be=x=>[x>>>24,x>>>16&255,x>>>8&255,x&255]
+ function chunk(tag,bytes){
+  const out=Array.from(tag,t=>t.charCodeAt(0)).concat(bytes)
+  return be(bytes.length).concat(out,be(crc32(out)))
+ }
+ const pixels=[]
+ for(let j=0;j<h;j++)pixels.push(0,...raw.subarray(4*w*j,4*w*(j+1)))
+ let a=1,b=0
+ const z=[120,1]
+ for(let i=0;i<pixels.length;i+=65535){
+  const n=Math.min(65535,pixels.length-i)
+  z.push(i+n===pixels.length?1:0,n&255,n>>8,255-(n&255),255-(n>>8))
+  for(let j=i;j<i+n;j++){const v=pixels[j];z.push(v);a=(a+v)%65521;b=(b+a)%65521}
+ }
+ z.push(...be((b<<16)|a))
+ return new Uint8Array([137,80,78,71,13,10,26,10].concat(chunk('IHDR',be(w).concat(be(h),[8,6,0,0,0])),chunk('IDAT',z),chunk('IEND',[])))
+}
+// Orthographic software rasterizer with per-pixel depth, nearest UV sampling and outer shells.
+function render(raw,model,w,h,angle,zoom){
+ const out=new Uint8ClampedArray(w*h*4),depth=new Float32Array(w*h).fill(-100)
+ const s=Math.sin(angle),c=Math.cos(angle),pitch=zoom===1 ? .20 : zoom ? .065 : .24
+ const st=Math.sin(pitch),ct=Math.cos(pitch)
+ const scale=Math.min(w/(zoom?17:21),h/(zoom?16:36)),center=[0,12,-10.8,2][zoom]
+ function project([x,y,z]){
+  const q=x*s+z*c
+  return [w/2+scale*(x*c-z*s),h/2+scale*(st*q-ct*(y-center)),ct*q+st*y]
+ }
+ for(const [shell,[x0,y0,x1,y1],origin,right,bottom] of model.faces){
+  const [x,y,z]=project(origin),p=project(right),q=project(bottom)
+  const dx=p[0]-x,dy=p[1]-y,dz=p[2]-z,ex=q[0]-x,ey=q[1]-y,ez=q[2]-z
+  const area=dx*ey-dy*ex
+  if(area<.0001)continue
+  const minx=Math.max(0,Math.floor(x+Math.min(0,dx)+Math.min(0,ex))),maxx=Math.min(w,Math.ceil(x+Math.max(0,dx)+Math.max(0,ex)))
+  const miny=Math.max(0,Math.floor(y+Math.min(0,dy)+Math.min(0,ey))),maxy=Math.min(h,Math.ceil(y+Math.max(0,dy)+Math.max(0,ey)))
+  const light=right[1]!==bottom[1]?(right[0]!==origin[0]?1:.83):1.08
+  for(let j=miny;j<maxy;j++)for(let i=minx;i<maxx;i++){
+   const rx=i+.5-x,ry=j+.5-y,u=(rx*ey-ry*ex)/area,v=(ry*dx-rx*dy)/area
+   if(u<0||v<0||u>=1||v>=1)continue
+   const distance=z+u*dz+v*ez,index=j*w+i
+   if(distance<depth[index])continue
+   const f=4*(Math.floor(y0+(y1-y0)*v)*64+Math.floor(x0+(x1-x0)*u)),alpha=raw[f+3]/255
+   if(alpha===0)continue
+   const off=4*index,prev=(1-alpha)*out[off+3]/255
+   for(let k=0;k<3;k++)out[off+k]=(raw[f+k]*light*alpha+out[off+k]*prev)/(alpha+prev)
+   out[off+3]=255*(alpha+prev);depth[index]=distance
+  }
+ }
+ return out
+}
+const $=id=>document.getElementById(id)
+const key='skinlab-36-__SESSION__',source=['기준','맞춤','3.0','AI','3.2 둘 다','3.2 정면','3.2 AI 머릿결','3.3 A','3.3 B','3.4 전체','3.4 몸통','3.4 소매','3.6'],parts=['머리','상의·팔','하의','신발']
+const pad=i=>String(i+1).padStart(2,'0'),full=k=>[k,k,k,k]
+function baseline(c){return c.confirmed||c.usual||full(2)}
+function toned(c){const p=baseline(c);return [p[0],3,3,p[3]]}
+function init(){return {index:0,rows:cases.map(c=>({pick:baseline(c).slice(),pinned:false}))}}
+function allowed(c,id,part){
+ if(!Number.isInteger(id)||id<0)return false
+ if(id===12)return !!c.signature
+ if(id<3)return true
+ if(id===3)return c.layers.length===4&&(part===1||part===2)
+ if(id<7)return part===0&&id<4+c.portraits.length
+ if(id<9)return part===0&&id<7+c.faces.length
+ return part===1&&id<9+c.outfits.length
+}
+function valid(s){
+ return s&&Number.isInteger(s.index)&&s.index>=0&&s.index<cases.length&&Array.isArray(s.rows)&&s.rows.length===cases.length&&s.rows.every((r,i)=>r&&typeof r.pinned==='boolean'&&Array.isArray(r.pick)&&r.pick.length===4&&r.pick.every((v,j)=>allowed(cases[i],v,j)))
+}
+let state=init()
+try{const old=JSON.parse(localStorage.getItem(key));if(valid(old))state=old}catch{}
+let highlighted=false,angle=.44,zoom=0,drag=null,historyStack=[],pending=0
+const scene=()=>cases[state.index],row=()=>state.rows[state.index]
+const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i])
+const choiceLabels=['2.9 완성도','2.9 재현도']
+function presets(){
+ const c=scene(),opts=[]
+ if(c.confirmed)opts.push(['내 확정본',c.confirmed])
+ if(!c.confirmed&&c.usual)opts.push(['선호 조합',c.usual])
+ if(c.signature)opts.push(['3.6 원화 보정',full(12)])
+ if(c.layers.length===4){
+  if(c.beforeTone)opts.push(['명암 적용 전',c.beforeTone])
+  else opts.push(['AI 명암',toned(c)])
+ }
+ if(c.suggestion)opts.push(['원화 추천',c.suggestion])
+ if(c.confirmed||!c.usual||!same(c.usual,full(2)))opts.push(['3.0 전체',full(2)])
+ opts.push(['맞춤 전체',full(1)],['기준 스킨',full(0)])
+ if(scene().votes)scene().votes.forEach((v,i)=>{if(v)opts.push([choiceLabels[i],v])})
+ return opts
+}
+function title(i){
+ const personal=cases[i].votes!==null
+ return cases.length===1?'스킨 작업실':(personal?'내 원화 ':'추가 예제 ')+pad(i%6)
+}
+function remember(){
+ try{localStorage.setItem(key,JSON.stringify(state));$('status').textContent='스킨을 드래그하면 회전해요. 현재 조합은 자동 저장됩니다.'}
+ catch{$('status').textContent='이어하기가 제한돼요. 창을 닫기 전에 PNG를 저장하세요.'}
+}
+function create(tag,label){const e=document.createElement(tag);e.textContent=label;return e}
+function button(label,fn,on){
+ const b=create('button',label);b.onclick=fn
+ if(typeof on==='boolean')b.setAttribute('aria-pressed',String(on))
+ return b
+}
+function option(el,value,label){const e=create('option',label);e.value=String(value);el.append(e)}
+function paint(canvas,pick,compare=null){
+ const c=scene(),ctx=canvas.getContext('2d')
+ const raw=mix(c,pick)
+ if(compare!==null){
+  const other=mix(c,compare)
+  for(let j=0;j<raw.length;j+=4){
+   if(raw[j+3]!==other[j+3]||((raw[j+3]||other[j+3])&&(raw[j]!==other[j]||raw[j+1]!==other[j+1]||raw[j+2]!==other[j+2])))raw.set([255,50,121,255],j)
+  }
+ }
+ const bytes=render(raw,models[c.arm],canvas.width,canvas.height,angle,zoom)
+ const target=ctx.createImageData(canvas.width,canvas.height)
+ target.data.set(bytes);ctx.putImageData(target,0,0)
+}
+function draw(){
+ pending=0
+ const other=Number($('compare').value)
+ $('left').hidden=other===-1;$('ref').hidden=other!==-1
+ const leftHead=other===-3?scene().previous:baseline(scene())
+ const previous=other===-4?withCoat(row().pick,baseline(scene())[1]):other<=-2?[leftHead[0],...row().pick.slice(1)]:other>=0?presets()[other][1]:null
+ if(previous)paint($('left'),previous)
+ $('diff').disabled=other===-1
+ if(other===-1)highlighted=false
+ $('diff').setAttribute('aria-pressed',String(highlighted))
+ paint($('right'),row().pick,highlighted?previous:null)
+}
+function schedule(){if(!pending)pending=requestAnimationFrame(draw)}
+function change(pick){
+ highlighted=false
+ if(same(row().pick,pick))return
+ historyStack.push({pick:row().pick.slice(),pinned:row().pinned})
+ if(historyStack.length>60)historyStack.shift()
+ state.rows[state.index]={pick:pick.slice(),pinned:false}
+ refresh()
+}
+function redundant(index,k){
+ if(k===0)return false
+ const c=scene(),map=models[c.arm].index
+ return c.layers.slice(0,k).some(other=>{
+  const a=c.layers[k]
+  for(let i=0;i<4096;i++)if(map[i]===index){
+   for(let j=4*i;j<4*i+4;j++)if(a[j]!==other[j])return false
+  }
+  return true
+ })
+}
+function withCoat(pick,id){
+ const next=pick.slice()
+ next[1]=id
+ return next
+}
+function refresh(){
+ const c=scene(),r=row()
+ $('title').textContent=title(state.index)
+ $('scenes').replaceChildren()
+ const base=Math.floor(state.index/6)*6
+ for(let i=base;i<Math.min(base+6,cases.length);i++){
+  const b=button(pad(i-base),()=>select(i),state.index===i)
+  b.setAttribute('aria-label',title(i)+(state.rows[i].pinned?' 확정':''))
+  if(state.rows[i].pinned)b.className='changed'
+  $('scenes').append(b)
+ }
+ $('model').textContent=(c.arm==='classic'?'Classic':'Slim')+' · 64 × 64'
+ $('presets').replaceChildren()
+ for(const [label,v] of presets())$('presets').append(button(label,()=>change(v),same(r.pick,v)))
+ $('garment').hidden=!c.outfits.length
+ $('cloth').replaceChildren()
+ $('past').hidden=!c.faces.length&&!c.portraits.length
+ if(c.outfits.length){
+  for(const [label,id] of [['기존',baseline(c)[1]],['몸통만',10],['소매만',11],['둘 다',9]]){
+   $('cloth').append(button(label,()=>{
+    $('compare').value='-4';zoom=3;angle=.12
+    $('zoom').textContent='전신 보기'
+    change(withCoat(row().pick,id));schedule()
+   },r.pick[1]===id))
+  }
+ }
+ $('expressions').hidden=!c.faces.length
+ $('faces').replaceChildren()
+ if(c.faces.length){
+  for(const [label,id] of [['기존',baseline(c)[0]],['AI A',7],['AI B',8]]){
+   $('faces').append(button(label,()=>{
+    $('compare').value='-2';zoom=1;angle=.10
+    $('zoom').textContent='신발 확대'
+    change([id,...row().pick.slice(1)]);schedule()
+   },r.pick[0]===id))
+  }
+ }
+ $('portrait').hidden=!c.portraits.length
+ $('heads').replaceChildren()
+ if(c.portraits.length){
+  for(const [label,id,view] of [['이전',(c.previous||baseline(c))[0],.36],['정면만',5,0],['머릿결',6,2.32],['둘 다',4,.48]]){
+   $('heads').append(button(label,()=>{
+    $('compare').value=c.previous?'-3':'-2';zoom=1;angle=view
+    $('zoom').textContent='신발 확대'
+    change([id,...row().pick.slice(1)]);schedule()
+   },r.pick[0]===id))
+  }
+ }
+ $('pair').hidden=c.layers.length<4
+ $('guide').textContent=c.confirmed?'내 확정본을 누르면 3.3에서 고른 조합으로 돌아가요.':c.usual?'선호 조합에서 시작해요. 3.6 원화 보정으로 새 조합을 확인해 보세요.':'원하는 부위를 골라 조합하세요.'
+ $('parts').replaceChildren()
+ parts.forEach((part,i)=>{
+  const line=create('div',''),group=create('div','')
+  line.className='line';group.className='group'
+  const cols=i===0||i===3?3:c.layers.length
+  group.setAttribute('style','--cols:'+cols)
+  source.slice(0,cols).forEach((name,j)=>{
+   const b=button(name,()=>{const pick=r.pick.slice();pick[i]=j;change(pick)},r.pick[i]===j)
+   b.setAttribute('aria-label',part+' '+name)
+   b.disabled=(j===3&&(i===0||i===3))||(redundant(i,j)&&r.pick[i]!==j)
+   if(b.disabled)b.title='앞 버전과 같은 부위예요.'
+   group.append(b)
+  })
+  line.append(create('strong',part),group);$('parts').append(line)
+ })
+ $('pin').textContent=r.pinned?'확정 취소':'조합 확정'
+ $('pin').setAttribute('aria-pressed',String(r.pinned))
+ const count=state.rows.filter(q=>q.pinned).length
+ $('copy').textContent='확정한 조합 복사 ('+count+')';$('copy').disabled=!count
+ $('text').hidden=true;$('message').textContent=r.pinned?'이 조합을 확정했어요. 수정하면 확정이 해제됩니다.':''
+ $('undo').disabled=!historyStack.length
+ remember();schedule()
+}
+let sheetMode=cases.some(c=>c.outfits.length)?'coat':'face'
+function overview(open){
+ $('sheet').hidden=!open;$('work').hidden=open
+ $('overview').textContent=open?'편집기로 돌아가기':'한눈에 보기'
+ $('overview').setAttribute('aria-pressed',String(open))
+ if(!open)return
+ const grid=$('grid'),first=Math.floor(state.index/6)*6
+ grid.replaceChildren()
+ const clothes=sheetMode!=='face',back=sheetMode==='back'
+ $('sheet').className=clothes?'clothing':''
+ $('modes').replaceChildren()
+ for(const [id,label] of [['coat','상의 앞면'],['back','상의 뒷면'],['face','얼굴']]){
+  $('modes').append(button(label,()=>{sheetMode=id;overview(true)},sheetMode===id))
+ }
+ $('tip').textContent=(clothes?'기존 또는 3.4를 누르면 상의와 소매만 바뀝니다. 마지막 칸은 반대쪽을 보여 줍니다.':'원하는 얼굴을 누르면 옷을 유지한 채 얼굴이 바뀝니다.')+' 같은 칸을 다시 누르면 확정 표시만 풀려요.'
+ const labels=clothes?['번호','원화','기존','3.4',back?'3.4 앞면':'3.4 뒷면']:['번호','원화','기존','AI A','AI B']
+ $('batch').textContent='현재 '+Math.min(6,cases.length-first)+'장 ZIP 저장'
+ $('sheetCopy').disabled=$('copy').disabled
+ $('sheetCopy').textContent=$('copy').textContent
+ const header=create('div','')
+ header.className='gridrow'
+ for(const label of labels)header.append(create('span',label))
+ grid.append(header)
+ for(let i=first;i<Math.min(cases.length,first+6);i++){
+  const c=cases[i],line=create('div','')
+  line.className='gridrow'
+  const link=button(pad(i-first),()=>select(i))
+  link.setAttribute('aria-label',title(i)+' 편집')
+  line.append(link)
+  const ref=create('img','')
+  ref.src=(clothes?c.garment_crop:c.crop)||c.ref;ref.alt=title(i)+' 참고 원화'
+  line.append(ref)
+  const part=clothes?1:0
+  for(const [col,id] of [[2,baseline(c)[part]],[3,clothes?9:7],[4,clothes?9:8]]){
+   if(!allowed(c,id,part)){line.append(create('small','기존 유지'));continue}
+   const r=state.rows[i],pick=r.pick.slice()
+   pick[part]=id
+   const canvas=create('canvas','')
+   canvas.width=264;canvas.height=clothes?220:190
+   const ctx=canvas.getContext('2d'),im=ctx.createImageData(canvas.width,canvas.height)
+   im.data.set(render(mix(c,pick),models[c.arm],canvas.width,canvas.height,clothes?((col===4)!==back?2.65:.12):.10,clothes?3:1))
+   ctx.putImageData(im,0,0)
+   if(clothes&&col===4){
+    const still=create('div','');still.className='still'
+    still.append(canvas);line.append(still);continue
+   }
+   const active=r.pinned&&r.pick[part]===id
+   const choose=button('',()=>{
+    state.rows[i]={pick:pick.slice(),pinned:!active}
+    if(i===state.index)historyStack=[]
+    refresh();overview(true)
+   },active)
+   choose.className='pick'
+   choose.setAttribute('aria-label',title(i)+' '+labels[col]+' 확정')
+   choose.append(canvas)
+   line.append(choose)
+  }
+  grid.append(line)
+ }
+}
+$('overview').hidden=cases.length===1
+$('overview').onclick=()=>overview($('sheet').hidden)
+function select(index){
+ overview(false)
+ highlighted=false;state.index=index;historyStack=[];zoom=0;angle=.44
+ $('zoom').textContent='머리 확대'
+ $('set').value=String(Math.floor(index/6))
+ $('ref').src=scene().ref
+ $('compare').replaceChildren()
+ option($('compare'),-1,'참고 원화')
+ if(scene().outfits.length)option($('compare'),-4,'기존 상의 · 현재 머리')
+ if(scene().previous&&scene().portraits.length)option($('compare'),-3,'3.2 적용 전 · 현재 옷')
+ if(scene().portraits.length||scene().faces.length)option($('compare'),-2,'기존 머리 · 현재 옷')
+ presets().forEach(([name],i)=>option($('compare'),i,name))
+ $('compare').value='-1'
+ refresh()
+}
+for(let i=0;i<cases.length;i+=6)option($('set'),i/6,i===0?'내 원화':'추가 예제')
+$('set').hidden=cases.length<=6
+$('scenes').hidden=cases.length===1
+$('set').onchange=()=>{const open=!$('sheet').hidden;select(Number($('set').value)*6);if(open)overview(true)}
+$('compare').onchange=()=>{highlighted=false;schedule()}
+$('pair').onclick=()=>{
+ const c=scene()
+ if(c.layers.length<4)return
+ const ix=presets().findIndex(([,pick])=>same(pick,c.beforeTone||baseline(c)))
+ $('compare').value=String(ix)
+ angle=0;zoom=0;highlighted=false;$('zoom').textContent='머리 확대'
+ change(toned(c));schedule()
+}
+$('diff').onclick=()=>{highlighted=!highlighted;schedule()}
+$('undo').onclick=()=>{if(historyStack.length){highlighted=false;state.rows[state.index]=historyStack.pop();refresh()}}
+$('pin').onclick=()=>{row().pinned=!row().pinned;refresh()}
+$('zoom').onclick=()=>{zoom=zoom===3?0:(zoom+1)%3;$('zoom').textContent=['머리 확대','신발 확대','전신 보기'][zoom];schedule()}
+function fileName(i){
+ return 'SkinLab36_'+(cases[i].votes?'art':'extra')+pad(i%6)+'_'+cases[i].arm+'_'+state.rows[i].pick.join('')+'.png'
+}
+function download(data,type,name){
+ const url=URL.createObjectURL(new Blob([data],{type}))
+ const a=create('a','');a.href=url;a.download=name
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
+}
+// Store the six small PNGs without an additional compression pass. ASCII file names.
+function zipGroup(first){
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[...u16(v),...u16(v>>>16)]
+ const data=[],central=[]
+ let count=0
+ for(let i=first;i<Math.min(first+6,cases.length);i++){
+  const bytes=png(mix(cases[i],state.rows[i].pick))
+  const name=Array.from(fileName(i),s=>s.charCodeAt(0))
+  const fields=[...u16(20),...u16(0),...u16(0),...u16(0),...u16(33),...u32(crc32(bytes)),...u32(bytes.length),...u32(bytes.length),...u16(name.length),...u16(0)]
+  central.push(...u32(0x02014b50),...u16(20),...fields,...u16(0),...u16(0),...u16(0),...u32(0),...u32(data.length),...name)
+  data.push(...u32(0x04034b50),...fields,...name,...bytes)
+  count++
+ }
+ return new Uint8Array(data.concat(central,u32(0x06054b50),u32(0),u16(count),u16(count),u32(central.length),u32(data.length),u16(0)))
+}
+$('batch').onclick=()=>{
+ const first=Math.floor(state.index/6)*6
+ download(zipGroup(first),'application/zip',first?'SkinLab36_extra.zip':'SkinLab36_art.zip')
+}
+$('export').onclick=()=>download(png(mix(scene(),row().pick)),'image/png',fileName(state.index))
+$('sheetCopy').onclick=()=>$('copy').click()
+$('copy').onclick=async()=>{
+ const lines=['Skin Lab 3.6 · '+parts.join(' / ')]
+ state.rows.forEach((r,i)=>{if(r.pinned)lines.push(title(i)+'  '+r.pick.map(v=>source[v]).join(' / '))})
+ const out=lines.join('\n')
+ $('text').value=out;$('text').hidden=false
+ try{await navigator.clipboard.writeText(out);$('message').textContent='확정한 조합을 복사했어요.'}
+ catch{$('text').focus();$('text').select();$('message').textContent='선택한 문장을 Ctrl+C로 복사하세요.'}
+}
+for(const [label,a] of [['앞면',0],['사선',.44],['옆면',Math.PI/2],['뒷면',Math.PI]]){
+ $('views').append(button(label,()=>{angle=a;schedule()}))
+}
+for(const id of ['left','right']){
+ const canvas=$(id)
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX,angle]}
+ canvas.onpointermove=e=>{if(drag&&drag[0]===e.pointerId){angle=drag[2]-(e.clientX-drag[1])*.016;schedule()}}
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null}
+}
+$('history').textContent=cases[0].votes?'내 원화의 기준은 2.7 선택본이고 맞춤은 2.9의 전체 맞춤이에요. 2.9에서 차이 없음으로 표시한 항목에는 선택본이 없어요. 추가 예제에는 지난 투표가 없습니다.':'기준은 업로드한 스킨이에요. 원화에서 인식되지 않은 부위는 그대로 남아요.'
+select(state.index)
+</script></body></html>

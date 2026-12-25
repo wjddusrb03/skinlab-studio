@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:; base-uri 'none';form-action 'none'">
+<title>Skin Lab 3.6 · 원화와 얼굴 비교</title>
+<style>
+:root{--deep:#123d35;--accent:#1d7557;--paper:#f0f4f1;--line:#dde7e1;--soft:#546c61}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Pretendard","Malgun Gothic",sans-serif;background:var(--paper);color:var(--deep);word-break:keep-all}
+.wrap{max-width:1540px;margin:auto;padding:0 clamp(14px,3vw,46px)}
+header{background:var(--deep);color:white}
+header .wrap,nav,.toolbar,.toolbar div,.head,.end{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header .wrap{height:68px;font-size:13px;color:#d2e8dd}
+header b{font:800 19px/1 system-ui;letter-spacing:.14em;color:white}
+b em{font-style:normal;color:#92ebc4}
+nav{justify-content:flex-start;margin:24px 0 14px;gap:6px}
+button,.download{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:white;color:var(--deep);border:1px solid var(--line);border-radius:9px;padding:8px 14px;text-decoration:none}
+button:hover,.download:hover{background:#e0efe7}
+button[aria-pressed=true],#z{color:white;background:var(--deep)}
+nav button{padding:9px 16px;border-radius:22px}
+nav button[aria-pressed=true]{background:#cfe9db;color:#0a583e;border-color:#cfe9db}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.05em;line-height:1.35;margin-bottom:6px}
+p,small{color:var(--soft)}
+.toolbar{margin:18px 0 16px}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{border-radius:15px;border:1px solid var(--line);overflow:hidden;background:white;display:flex;flex-direction:column}
+.head{padding:16px 15px 8px}
+h2{font-size:17px;letter-spacing:-.03em}
+h2 span{font:700 14px ui-monospace,monospace;letter-spacing:0;color:var(--accent);margin-right:10px}
+a{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;padding:0 9px 11px}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.photo{aspect-ratio:3/5;position:relative;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:contain}
+.skin img{position:absolute;width:132%;height:100%;left:-16%;top:0}
+.close .photo{aspect-ratio:1/1}
+.close .skin img{width:220%;left:-60%;height:auto;top:-8%}
+figcaption{font-size:12px;text-align:center;color:var(--soft);padding-top:2px}
+figure:last-child figcaption{color:var(--accent);font-weight:800}
+.note{padding:7px 17px 15px;font-size:14px;flex:1}
+.end{padding:12px 14px;border-top:1px solid #e8eee9;font-size:13px}
+.end .download{font-size:13px;padding:6px 11px}
+footer{color:var(--soft);font-size:13px;margin:24px 0 40px}
+:focus-visible{outline:3px solid #cb7235;outline-offset:2px}
+@media(max-width:1190px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){#gallery{grid-template-columns:1fr}header .wrap{height:58px;font-size:11px}button,.download,nav button{font-size:13px;padding:8px 10px}nav{margin-top:15px}.toolbar{gap:10px}.grid{width:100%;max-width:460px;margin:auto}#z{flex-grow:1;text-align:center}.toolbar div{gap:5px}body{font-size:14px}}
+</style>
+<header><div class="wrap"><b>SKIN LAB <em>3.6</em></b>CLASSIC　64 × 64</div></header>
+<main class="wrap">
+<nav aria-label="비교 대상"><button id="anime">애니메이션</button><button id="reference">3.5 얼굴</button><button id="confirmed">내 확정본</button></nav>
+<h1 id="title" aria-live="polite"></h1>
+<p id="intro"></p>
+<div class="toolbar"><div><button id="front">앞면</button><button id="back">뒷면</button><button id="face">얼굴 확대</button></div><a class="download" id="z">6장 ZIP 저장</a></div>
+<section id="gallery" aria-label="원화별 결과"></section>
+<footer>공식 캐릭터 그림 출처　<a href="https://frieren-anime.jp/character/" target="_blank" rel="noopener noreferrer">장송의 프리렌</a> · <a href="https://jujutsukaisen.jp/character/shibuyajihen.php" target="_blank" rel="noopener noreferrer">주술회전</a><br>스킨은 공식 일러스트를 참고한 비공식 실험 결과입니다. 뒷면은 정면에서 추정했습니다. ZIP과 개별 PNG에는 각 카드의 오른쪽 스킨이 들어 있습니다.</footer>
+</main>
+<noscript>파일을 내려받아 브라우저에서 열어 주세요.</noscript>
+<script>
+'use strict'
+const groups=/*DATA*/null
+const $=id=>document.getElementById(id)
+let group='anime',view='front'
+function el(parent,tag,cls,txt){
+ const node=document.createElement(tag)
+ if(cls)node.className=cls
+ if(txt)node.textContent=txt
+ parent.append(node)
+ return node
+}
+function panel(parent,src,label,skin=true){
+ const f=el(parent,'figure')
+ const img=el(el(f,'div',skin?'photo skin':'photo'),'img')
+ img.src='data:image/png;base64,'+src
+ img.alt=label
+ el(f,'figcaption','',label)
+}
+function draw(){
+ const album=groups[group],anime=group==='anime',face=view==='face',side=view==='back'?'back':'front'
+ for(const id of Object.keys(groups))$(id).setAttribute('aria-pressed',String(id===group))
+ for(const id of ['front','back','face'])$(id).setAttribute('aria-pressed',String(id===view))
+ $('title').textContent=album.title
+ $('intro').textContent=album.intro
+ $('z').href='data:application/zip;base64,'+album.zip
+ $('z').download='SkinLab36_'+group+'.zip'
+ $('z').textContent=(anime?'보완본':'수정본')+' 6장 ZIP 저장'
+ const grid=$('gallery')
+ grid.replaceChildren()
+ for(const item of album.items){
+  const card=el(grid,'article'),hdr=el(card,'div','head'),name=el(hdr,'h2')
+  el(name,'span','',item.id)
+  name.append(item.name)
+  el(hdr,'small','',item.label)
+  const pictures=el(card,'div','grid'+(anime&&!face?' triple':'')+(face?' close':''))
+  if(anime&&!face)panel(pictures,item.art,'공식 그림',false)
+  panel(pictures,item.before[side],anime?'자동 생성':'수정 전')
+  panel(pictures,item.after[side],anime?'특징 보완':'수정 후')
+  el(card,'p','note',item.note)
+  const last=el(card,'div','end')
+  if(item.url){
+   const link=el(last,'a','','공식 소개 ↗')
+   link.href=item.url;link.target='_blank';link.rel='noopener noreferrer'
+  }else el(last,'span','','얼굴 외곽 '+item.count+'픽셀 변경')
+  const file=el(last,'a','download','PNG 저장')
+  file.href='data:image/png;base64,'+item.png
+  file.download=item.filename;file.setAttribute('aria-label',item.name+' PNG 저장')
+ }
+}
+for(const key of Object.keys(groups))$(key).onclick=()=>{group=key;view=key==='anime'?'front':'face';draw()}
+for(const key of ['front','back','face'])$(key).onclick=()=>{view=key;draw()}
+draw()
+</script>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin Lab Studio · 6.6</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#132d38;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:25px clamp(12px,4vw,44px) 45px}
+header,nav,.tools,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,nav{justify-content:space-between}
+header{border-bottom:1px solid #c7d3d8;padding-bottom:16px}
+header b{letter-spacing:.13em}header span{background:#194139;color:#b0f4d7;padding:3px 8px;border-radius:6px;font-size:14px}
+h1{font-size:clamp(23px,4vw,34px);margin:18px 0 4px;letter-spacing:-.04em}
+p{margin:4px 0 16px;color:#455e6e}
+button,select,.actions a{font:inherit;font-size:14px;background:white;border:1px solid #c0ced4;color:#1d4147;padding:7px 12px;border-radius:9px;cursor:pointer;text-decoration:none}
+button:hover,select:hover,.actions a:hover{border-color:#157b72}
+button[aria-pressed=true],.actions a:first-child{color:white;background:#11675e;border-color:#11675e}
+section{display:grid;gap:10px;grid-template-columns:1fr 1fr 1.65fr 1.3fr;margin:15px 0}
+figure{margin:0;min-width:0;border-radius:14px;overflow:hidden;background:white;border:1px solid #dae2e6}
+figcaption{text-align:center;padding:9px 0;color:#244650;font-size:14px;font-weight:600}
+figure img{display:block;width:100%;height:min(39vw,435px);object-fit:contain;background:#e9eff1}
+figure:nth-child(2) img,figure:last-child img{background:repeating-conic-gradient(#dfe7ec 0% 25%,#f7fafb 0% 50%) 0 0 / 20px 20px}
+figure:last-child img{image-rendering:pixelated}
+.actions{margin:14px 0 20px}
+#strip{display:grid;gap:8px;grid-template-columns:repeat(12,1fr)}
+#strip button{padding:4px;min-width:0;font-weight:bold;font-size:12px}
+#strip img{width:100%;display:block;aspect-ratio:3/4;object-fit:contain}
+a{color:#11675e}footer{margin-top:20px;font-size:14px}
+@media(max-width:750px){section{grid-template-columns:1fr 1fr}figure img{height:min(62vw,305px)}#strip{grid-template-columns:repeat(6,1fr)}nav{gap:8px}button,select,.actions a{padding:6px 9px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><b>SKIN LAB STUDIO</b> <span>6.6</span></div>
+<select id="language" aria-label="언어 / Language / 语言"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option></select></header>
+<h1 id="title"></h1><p id="hint"></p>
+<nav><div class="tools"><button id="prev">←</button><b id="position" aria-live="polite"></b><button id="next">→</button></div><div class="tools" id="directions"></div></nav>
+<section>
+<figure><a><img id="input" alt=""></a><figcaption></figcaption></figure>
+<figure><a><img id="cutout" alt=""></a><figcaption></figcaption></figure>
+<figure><a><img id="view" alt=""></a><figcaption></figcaption></figure>
+<figure><a><img id="skin" alt=""></a><figcaption></figcaption></figure>
+</section>
+<div class="actions" id="links"></div>
+<div id="strip"></div>
+<footer id="note"></footer>
+<noscript>Enable JavaScript or open README.md to browse the examples.</noscript>
+</main>
+<script>
+const labels = {
+ ko:['원화 한 장에서 만든 스킨 24개','아래에서 캐릭터를 고르고 네 방향으로 돌려 보세요. 이미지를 누르면 원본 크기로 열립니다.','원화','배경 제거','정면','왼쪽','뒷면','오른쪽','스킨 PNG','누끼 PNG','인식 기록','전체 스킨 ZIP','게임에 적용할 파일은 64×64 스킨 PNG입니다. Classic 모델을 선택하세요.','이전','다음'],
+ en:['24 skins from 24 illustrations','Choose a character and switch views. Select an image to open it at full size.','Illustration','Cutout','Front','Left','Back','Right','Skin PNG','Cutout PNG','Details','All skins ZIP','Use the 64×64 skin PNG with the Classic model in Minecraft.','Previous','Next'],
+ 'zh-CN':['24 张原画与对应皮肤','选择下方角色，切换四个视角。点击图片可查看原始尺寸。','原画','抠图','正面','左侧','背面','右侧','皮肤 PNG','抠图 PNG','识别记录','全部皮肤 ZIP','请将 64×64 皮肤 PNG 导入游戏，并选择 Classic 经典模型。','上一个','下一个']
+}
+const ids = 'E01 E02 E03 E04 E05 E06 E07 E08 E09 E10 E11 E12 G01 G02 G03 G04 H01 H02 H03 H04 I01 I02 I03 I04'.split(' ')
+const dirs = ['front','left','back','right']
+const el = id => document.getElementById(id)
+const lang = el('language')
+const params = new URLSearchParams(location.search)
+const requested = params.get('lang') || navigator.language
+lang.value = requested.startsWith('zh')?'zh-CN':requested.startsWith('ko')?'ko':'en'
+let index = ids.includes(location.hash.slice(1)) ? ids.indexOf(location.hash.slice(1)) : 1
+let angle = 0
+function button(id, fn) {
+ const b=document.createElement('button')
+ b.onclick=fn
+ el(id).appendChild(b)
+ return b
+}
+const cards = ids.map((id,i)=>{
+ const b=button('strip',()=>{index=i;render()})
+ const im=new Image()
+ im.src=id+'/front.png'
+ im.alt=''
+ im.loading='lazy'
+ b.append(im,id)
+ return b
+})
+const controls=dirs.map((dir,i)=>button('directions',()=>{angle=i;render()}))
+function render(){
+ const l=labels[lang.value], id=ids[index]
+ document.documentElement.lang=lang.value
+ el('title').textContent=l[0]
+ el('hint').textContent=l[1]
+ el('position').textContent=id+' · '+(index+1)+' / '+ids.length
+ el('prev').ariaLabel=l[13]
+ el('next').ariaLabel=l[14]
+ cards.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ controls.forEach((b,i)=>{b.textContent=l[4+i];b.setAttribute('aria-pressed',i===angle)})
+ const fields=[['input','input',l[2]],['cutout','cutout',l[3]],['view',dirs[angle],'Blender · '+l[4+angle]],['skin','skin',l[8]+' · 64×64']]
+ for(const [key,file,caption] of fields){
+  const im=el(key)
+  im.src=id+'/'+file+'.png'
+  im.alt=id+' '+caption
+  im.parentElement.href=im.src
+  im.closest('figure').querySelector('figcaption').textContent=caption
+ }
+ el('links').replaceChildren()
+ for(const [file,label] of [['skin.png',l[8]],['cutout.png',l[9]],['skin.glb','3D · GLB'],['details.json',l[10]],['Skins24.zip',l[11]]]){
+  const a=document.createElement('a')
+  a.href=file.endsWith('.zip')?file:id+'/'+file
+  if(!file.endsWith('.json'))a.download=file.endsWith('.zip')?file:id+'-'+file
+  a.textContent=label
+  el('links').appendChild(a)
+ }
+ el('note').textContent=l[12]
+}
+function step(n){index=(index+n+ids.length)%ids.length;render()}
+el('prev').onclick=()=>step(-1)
+el('next').onclick=()=>step(1)
+lang.onchange=render
+document.addEventListener('keydown',e=>{
+ if(e.target===lang || e.altKey || e.ctrlKey || e.metaKey)return
+ if(e.key==='ArrowLeft')step(-1)
+ if(e.key==='ArrowRight')step(1)
+})
+render()
+</script>
+</body>
+</html>

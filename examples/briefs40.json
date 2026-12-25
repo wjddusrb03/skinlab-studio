@@ -1,0 +1,170 @@
+[
+  {
+    "code": "X01",
+    "name": "올리브 재킷",
+    "features": [
+      "구릿빛 짧은 머리와 검은 안대",
+      "네 개의 덮개 주머니와 셔츠 깃",
+      "갈색 카고 바지와 짙은 워커"
+    ],
+    "design": {
+      "haircut": "crop",
+      "wear": "band",
+      "top": "field",
+      "legs": "cargo",
+      "footwear": "boots",
+      "beard": false,
+      "skin": "#f1c19e",
+      "hair": "#b96e35",
+      "iris": "#43332c",
+      "outer": "#686840",
+      "inner": "#eee3ce",
+      "cloth": "#634437",
+      "shoe": "#463029"
+    }
+  },
+  {
+    "code": "X04",
+    "name": "선글라스",
+    "features": [
+      "옆으로 넘긴 금발과 두 개의 검은 렌즈",
+      "산호색 반소매 티와 노출된 팔",
+      "남색 데님과 흰 운동화"
+    ],
+    "design": {
+      "haircut": "sweep",
+      "wear": "shades",
+      "top": "tee",
+      "legs": "jeans",
+      "footwear": "sneakers",
+      "beard": false,
+      "skin": "#f1bd95",
+      "hair": "#efbd57",
+      "iris": "#67452e",
+      "outer": "#e46d5e",
+      "inner": "#ffead2",
+      "cloth": "#2b354e",
+      "shoe": "#f1efeb"
+    }
+  },
+  {
+    "code": "X12",
+    "name": "와이드 팬츠",
+    "features": [
+      "정수리에 묶은 어두운 갈색 머리",
+      "짙은 초록색 반소매 티",
+      "높은 허리선과 접힌 적갈색 바짓단"
+    ],
+    "design": {
+      "haircut": "bun",
+      "wear": "none",
+      "top": "tee",
+      "legs": "wide",
+      "footwear": "sneakers",
+      "beard": false,
+      "skin": "#c88a65",
+      "hair": "#3d2723",
+      "iris": "#443029",
+      "outer": "#427453",
+      "inner": "#d8bc94",
+      "cloth": "#a84630",
+      "shoe": "#f1ece6"
+    }
+  },
+  {
+    "code": "R01",
+    "name": "민트 스트라이프",
+    "features": [
+      "민트색 단발과 일자 앞머리",
+      "몸통에서 소매로 이어지는 하늘색 띠",
+      "크림색 짜임과 황갈색 부츠"
+    ],
+    "design": {
+      "haircut": "bob",
+      "wear": "none",
+      "top": "stripe",
+      "legs": "jeans",
+      "footwear": "boots",
+      "beard": false,
+      "skin": "#f6cbae",
+      "hair": "#7cb593",
+      "iris": "#9c5832",
+      "outer": "#f2dfbe",
+      "inner": "#67afd2",
+      "cloth": "#293451",
+      "shoe": "#bd8546"
+    }
+  },
+  {
+    "code": "R02",
+    "name": "레몬 후드",
+    "features": [
+      "곱슬머리와 따뜻한 갈색 피부",
+      "내린 노란 후드와 양쪽 끈, 중앙 지퍼",
+      "녹색 카고 바지와 흰 운동화"
+    ],
+    "design": {
+      "haircut": "coils",
+      "wear": "none",
+      "top": "hoodie",
+      "legs": "cargo",
+      "footwear": "sneakers",
+      "beard": false,
+      "skin": "#885437",
+      "hair": "#261e1b",
+      "iris": "#493425",
+      "outer": "#ffbc1c",
+      "inner": "#fff7e9",
+      "cloth": "#3e5037",
+      "shoe": "#f6f2eb"
+    }
+  },
+  {
+    "code": "R03",
+    "name": "라일락 베레모",
+    "features": [
+      "기울어진 라일락 베레모와 긴 웨이브",
+      "흰 셔츠와 자주색 카디건",
+      "하늘색 주름치마와 흰 양말, 검은 로퍼"
+    ],
+    "design": {
+      "haircut": "waves",
+      "wear": "beret",
+      "top": "cardigan",
+      "legs": "pleats",
+      "footwear": "loafers",
+      "beard": false,
+      "skin": "#f9ceb1",
+      "hair": "#462d28",
+      "iris": "#805030",
+      "outer": "#753954",
+      "inner": "#fff9eb",
+      "cloth": "#94badd",
+      "shoe": "#322826"
+    }
+  },
+  {
+    "code": "R06",
+    "name": "네이비 조끼",
+    "features": [
+      "적갈색 머리와 실제 수염, 안경",
+      "가로 누빔이 있는 조끼와 분홍 소매",
+      "베이지색 카고 바지와 짙은 부츠"
+    ],
+    "design": {
+      "haircut": "sweep",
+      "wear": "specs",
+      "top": "puffer",
+      "legs": "cargo",
+      "footwear": "boots",
+      "beard": true,
+      "skin": "#edb491",
+      "hair": "#a34c26",
+      "iris": "#684630",
+      "outer": "#303d5c",
+      "inner": "#efb6b3",
+      "cloth": "#d6b892",
+      "shoe": "#423c3b"
+    }
+  }
+]

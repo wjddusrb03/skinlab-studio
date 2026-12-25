@@ -1,0 +1,84 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skinlab-studio"
+version = "6.6.0"
+description = "Local character cutout and 64x64 Minecraft Classic skin generation with Blender previews"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "pillow>=10.4",
+    "tqdm>=4.66",
+    "rich>=13.7",
+    "zstandard>=0.25.0",
+    "gradio>=6.14.0",
+    "requests>=2.32",
+    "onnxruntime==1.22.1",
+]
+
+# Pip-compatible optional extras (PEP 621). Mirrors [dependency-groups] below
+# which is uv-specific (PEP 735). Install via:
+#   pip install -e ".[ml,dev]"
+[project.optional-dependencies]
+ml = [
+    "torch>=2.7",
+    "torchvision>=0.22",
+    "diffusers>=0.31",
+    "transformers>=4.46",
+    "accelerate>=1.1",
+    "datasets>=3.1",
+    "safetensors>=0.4",
+    "peft>=0.13",
+    "bitsandbytes>=0.45",
+]
+dev = [
+    "ipykernel>=6.29",
+    "matplotlib>=3.9",
+    "ruff>=0.7",
+]
+ui = [
+    "gradio>=5.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+# uv-native groups (preferred when using uv; pip ignores these)
+[dependency-groups]
+ml = [
+    "torch>=2.7",
+    "torchvision>=0.22",
+    "diffusers>=0.31",
+    "transformers>=4.46",
+    "accelerate>=1.1",
+    "datasets>=3.1",
+    "safetensors>=0.4",
+    "peft>=0.13",
+    "bitsandbytes>=0.45",
+]
+dev = [
+    "ipykernel>=6.29",
+    "matplotlib>=3.9",
+    "ruff>=0.7",
+]
+ui = [
+    "gradio>=5.0",
+]
+
+[tool.uv]
+default-groups = ["ml", "dev"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

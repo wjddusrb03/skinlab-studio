@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스킨 비교실 · pa_v2 &amp; Gepo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e34;background:#f6f7f5;font:15px/1.55 "Malgun Gothic",sans-serif}
+main{max-width:1250px;margin:auto;padding:32px 4vw 60px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.7px}h2{font-size:17px}
+header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+small,.meta,footer,p{color:#50656a}small{font-weight:bold;letter-spacing:2px}p{margin-top:7px}
+nav{padding:17px 0;border-block:1px solid #d4dedc;margin:22px 0 16px}
+button,select,a{font:inherit;font-size:14px;background:white;border:1px solid #cbd6d5;color:#174b4a;border-radius:6px;padding:8px 11px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,button.on{background:#075c55;color:white}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f0bc60}
+select{max-width:100%;flex:1;min-width:130px}label{white-space:nowrap}input{accent-color:#075c55}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+article{background:#fff;border:1px solid #dae2e1;border-radius:10px;padding:14px;min-width:0}
+article.chosen{border-color:#075c55;box-shadow:inset 0 0 0 1px #075c55}
+.views{display:flex;background:linear-gradient(#f1f5f6,#dce5e9);margin:12px 0 14px;border-radius:6px}
+.views img{width:50%;height:auto;min-width:0}.views.flat img{width:100%;image-rendering:pixelated}
+.meta{font-size:13px;margin:8px 0 0}footer{margin:6px 0 24px}.hint{background:#e3efeb;padding:14px 18px;border-radius:8px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:bold}table{font-size:14px;border-collapse:collapse;width:100%;margin:10px 0}th,td{text-align:right;border-bottom:1px solid #d4dedc;padding:7px}th:first-child,td:first-child{text-align:left}
+@media(max-width:850px){#gallery{grid-template-columns:1fr}main{padding:18px}article{max-width:520px;margin:auto;width:100%}nav select{flex-basis:100%}h1{font-size:26px}}
+</style></head><body><main>
+<header><div><small>SKIN LAB　/　02</small><h1>같은 설명, 세 가지 스킨</h1></div>
+<div id="count"></div></header>
+<p>같은 설명과 시드로 만든 Classic 스킨입니다. 얼굴, 옷의 경계, 앞뒤 연결, 설명과의 일치도를 보고 가장 마음에 드는 결과를 고르세요.</p>
+<nav><button id="prev" aria-label="이전 조건">←</button><select id="pick" aria-label="설명과 시드"></select><button id="next" aria-label="다음 조건">→</button>
+<label><input type="checkbox" id="hide"> 이름 가리기</label><label><input type="checkbox" id="flat"> 전개도 보기</label></nav>
+<div class="bar"><h2 id="title"></h2><span id="seed"></span></div>
+<section id="gallery"></section>
+<footer><span id="votes" aria-live="polite"></span><button id="save">선택 기록 CSV 저장</button></footer>
+<div class="hint">모델 이름을 가리면 조건마다 순서가 달라집니다. 선택한 버튼을 다시 누르면 취소됩니다. 선택 기록은 창을 닫기 전에 CSV로 저장하세요. PNG는 게임에 사용할 수 있는 64×64 원본입니다.</div>
+<details open id="bench"><summary>GPU 실측과 해석</summary><table><thead><tr><th>생성 설정</th><th>중앙값 / 장</th><th>최대 할당 메모리</th></tr></thead><tbody id="results"></tbody></table>
+<p>RTX 5070 Ti에서 모델을 메모리에 올린 뒤 측정했습니다. 메모리는 PyTorch가 할당한 텐서 기준입니다. pa_v2는 768² 생성까지, Gepo는 64² 생성과 기본층 보정까지 포함합니다. Blender 렌더 시간은 제외했습니다.</p>
+<p>pa_v2는 28단계, 강도 7, 32색, 대칭 0.6을 적용했습니다. Gepo는 40단계, 색상 제한과 추가 대칭 보정 없이 강도만 달리했습니다. 숫자가 같은 시드라도 두 모델의 초기 노이즈는 다릅니다. 각 설정으로 실제 얻는 결과를 비교했습니다.</p>
+<p>기본층 누락과 미사용 영역의 불투명 픽셀은 모든 최종본에서 0개입니다. 앞뒤 이미지는 Blender 4.5.13에서 동일한 카메라와 재질로 렌더링했습니다. 실제 게임의 조명과는 차이가 있습니다.</p></details>
+<noscript>다운로드한 HTML 파일을 자바스크립트가 켜진 브라우저에서 열어 주세요.</noscript>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), rows=data.rows, labels={pa:"pa_v2",low:"Gepo · 강도 2",high:"Gepo · 강도 5"};
+let idx=0;
+const votes={}, keys=Object.keys(labels), orders=rows.map(()=>{
+ const a=keys.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+});
+rows.forEach((r,i)=>$("pick").add(new Option(r.id.split("_")[0]+"　"+r.prompt+"　·　"+r.seed,i)));
+keys.forEach(k=>{const tr=$("results").insertRow();[labels[k],data.stats[k][0].toFixed(2)+"초",data.stats[k][1].toLocaleString()+" MiB"].forEach(t=>tr.insertCell().textContent=t)});
+function show(i){
+ idx=(i+rows.length)%rows.length;
+ const r=rows[idx],blind=$("hide").checked,flat=$("flat").checked;
+ $("pick").value=idx;$("title").textContent=r.prompt;$("seed").textContent="시드 "+r.seed;
+ $("count").textContent=(idx+1)+" / "+rows.length+" 조건　·　총 "+rows.length*3+"개";
+ $("bench").hidden=blind;
+ $("gallery").replaceChildren();
+ (blind?orders[idx]:keys).forEach((key,j)=>{
+ const entry=r[key], el=document.createElement("article"), chosen=votes[idx]===key;
+ el.className=chosen?"chosen":"";
+ el.innerHTML='<h2></h2><div class="views"></div><div class="bar"><button></button><a>PNG 저장</a></div><div class="meta"></div>';
+ const name=blind?String.fromCharCode(65+j):labels[key];
+ el.querySelector("h2").textContent=name;
+ const views=el.querySelector(".views");if(flat)views.classList.add("flat");
+ for(const v of flat?["png"]:["front","back"]){
+  const img=new Image();img.src=entry[v];img.alt=name+" "+({front:"앞",back:"뒤",png:"전개도"})[v];views.append(img)
+ }
+ const btn=el.querySelector("button");btn.textContent=chosen?"✓ 선택함":"이 스킨 선택";btn.className=chosen?"on":"";
+ btn.setAttribute("aria-pressed",String(chosen));btn.onclick=()=>{if(chosen)delete votes[idx];else votes[idx]=key;show(idx)};
+ const link=el.querySelector("a");link.href=entry.png;link.download=r.id+"_"+(blind?name:key)+".png";
+ el.querySelector(".meta").textContent=blind?"":entry.colors.toLocaleString()+"색　·　64×64 RGBA";
+ $("gallery").append(el);
+ });
+ $("votes").textContent=Object.keys(votes).length+"개 선택"+(blind?"":"　/　"+keys.map(k=>labels[k]+" "+Object.values(votes).filter(v=>v===k).length).join("　"));
+}
+$("pick").onchange=e=>show(Number(e.target.value));$("prev").onclick=()=>show(idx-1);$("next").onclick=()=>show(idx+1);
+$("flat").onchange=$("hide").onchange=()=>show(idx);
+$("save").onclick=()=>{
+ const csv=["condition,seed,choice",...rows.map((r,i)=>[r.id,r.seed,labels[votes[i]]||""].join(","))].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="skin-votes.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+show(0);
+</script></main></body></html>

@@ -1,0 +1,21 @@
+{
+  "reader": "6.6-auto",
+  "detail66": {
+    "print": {
+      "number": "4",
+      "ink": "#2A292C"
+    },
+    "shorts": {
+      "pads": {
+        "left": "#28272C"
+      }
+    },
+    "trim": "#F8F5EC"
+  },
+  "uv": {
+    "colors": 74,
+    "base_gaps": 0,
+    "unused": 0,
+    "partial_outer": 0
+  }
+}

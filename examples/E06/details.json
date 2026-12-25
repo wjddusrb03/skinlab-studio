@@ -1,0 +1,16 @@
+{
+  "reader": "6.6-auto",
+  "detail66": {
+    "stripes": {
+      "dark": "#363D2D",
+      "light": "#EDC193",
+      "repeat": 3
+    }
+  },
+  "uv": {
+    "colors": 77,
+    "base_gaps": 0,
+    "unused": 0,
+    "partial_outer": 0
+  }
+}

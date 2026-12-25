@@ -1,0 +1,392 @@
+{
+ "clothing": {
+  "E01": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E02": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E03": {
+   "votes": [
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "result": "clean"
+  },
+  "E04": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E05": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  },
+  "E06": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E07": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  },
+  "E08": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E09": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E10": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  },
+  "E11": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E12": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  }
+ },
+ "overall": {
+  "E01": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E02": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E03": {
+   "votes": [
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "result": "clean"
+  },
+  "E04": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E05": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  },
+  "E06": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E07": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  },
+  "E08": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E09": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E10": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  },
+  "E11": {
+   "votes": [
+    "detail",
+    "detail",
+    "detail"
+   ],
+   "result": "detail"
+  },
+  "E12": {
+   "votes": [
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "result": "tie"
+  }
+ },
+ "mask": {
+  "E01_clean": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E01_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E02_clean": {
+   "votes": [
+    "N",
+    "N",
+    "N"
+   ],
+   "result": "N"
+  },
+  "E02_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E03_clean": {
+   "votes": [
+    "N",
+    "N",
+    "Y"
+   ],
+   "result": "N"
+  },
+  "E03_detail": {
+   "votes": [
+    "N",
+    "N",
+    "Y"
+   ],
+   "result": "N"
+  },
+  "E04_clean": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E04_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E05_clean": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E05_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E06_clean": {
+   "votes": [
+    "N",
+    "N",
+    "N"
+   ],
+   "result": "N"
+  },
+  "E06_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E07_clean": {
+   "votes": [
+    "N",
+    "N",
+    "N"
+   ],
+   "result": "N"
+  },
+  "E07_detail": {
+   "votes": [
+    "N",
+    "N",
+    "N"
+   ],
+   "result": "N"
+  },
+  "E08_clean": {
+   "votes": [
+    "N",
+    "N",
+    "N"
+   ],
+   "result": "N"
+  },
+  "E08_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E09_clean": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E09_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E10_clean": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E10_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E11_clean": {
+   "votes": [
+    "N",
+    "N",
+    "N"
+   ],
+   "result": "N"
+  },
+  "E11_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E12_clean": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  },
+  "E12_detail": {
+   "votes": [
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "result": "Y"
+  }
+ }
+}

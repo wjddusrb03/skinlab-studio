@@ -1,0 +1,96 @@
+# ----------------------------------------------------------------
+# Skin Lab Studio — .gitignore
+# Keeps the repo small. Large data/model artifacts are referenced
+# by README pointers instead of committed.
+# ----------------------------------------------------------------
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.so
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local settings & personal context
+.env
+.env.local
+*.local
+*.key
+.claude/
+
+# Training artifacts (multi-GB, see README to download)
+checkpoints/
+
+# Large data files (download from HuggingFace, see README)
+data/raw/
+data/processed/
+data/*.jsonl
+data/*.jsonl.*
+data/*_stats.json
+
+# Run-time outputs
+generated/
+logs/
+*.log
+*.err
+
+# Eval artifacts (large image grids, intermediate analyses)
+/eval/*
+!/eval/hold*/
+/eval/hold*/*
+!/eval/hold*/promotion.py
+
+# Personal session notes / scratchpads
+SESSION_SUMMARY_*.md
+*.local.md
+notebooks/scratch_*.ipynb
+
+# Personal helper scripts (have absolute Windows paths, not portable)
+scripts/_run_*.ps1
+scripts/_run_*.sh
+
+# Local analysis helpers
+scripts/_show_captions.py
+scripts/_test_7b_batch.py
+scripts/_compare_evals.py
+scripts/_3way_compare.py
+
+# Model weight files (always re-download from HF)
+*.safetensors
+*.bin
+*.ckpt
+*.pt
+*.pth
+
+# Auto-generated metric report (has absolute paths)
+RESULTS.md
+
+.env.*
+*.onnx
+*.download
+*.pem
+*.pfx
+*.cache
+.hf/
+*.local.json

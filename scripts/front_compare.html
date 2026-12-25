@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' data: file:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Skin Lab · 원화와 비교하기</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192b32;--strong:#006858;--line:#c7d1cd;--paper:#f6f7f3}
+body{color:var(--ink);background:var(--paper);font:16px/1.5 "Pretendard","Malgun Gothic",sans-serif;margin:0;word-break:keep-all}
+main{max-width:1360px;margin:auto;padding:24px 4vw}
+header,.row,nav,.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header strong{font:700 15px monospace;letter-spacing:2px}
+header strong:before{content:"";display:inline-block;width:13px;height:13px;background:var(--strong);box-shadow:6px -5px #87c4ad;margin-right:16px}
+h1{font-size:clamp(24px,3.3vw,39px);line-height:1.22;margin:24px 0 6px;letter-spacing:-.055em}
+p{margin:4px 0 16px;color:#475c62}
+button,a{color:var(--ink);background:white;font:inherit;font-weight:600;border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:9px 16px;text-decoration:none}
+button:hover,a:hover{border-color:var(--strong);color:var(--strong)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],.main{background:var(--strong);color:white;border-color:var(--strong)}
+button:focus-visible,a:focus-visible{outline:3px solid #cb7f23;outline-offset:3px}
+#choices{display:grid;grid-template-columns:1.13fr repeat(3,1fr);gap:12px;margin:15px 0}
+.card{background:white;border:1px solid #dfe4e0;border-radius:14px;padding:10px;display:flex;flex-direction:column;min-width:0;gap:8px}
+.card.active{box-shadow:inset 0 0 0 2px var(--strong)}
+.card b{font-size:14px;min-height:23px;display:flex;justify-content:space-between;align-items:center;margin:2px 4px}
+.card img{display:block;width:100%;object-fit:contain;height:clamp(210px,38vh,416px);background:#e9edeb;border-radius:8px}
+.card:first-child img{background:#fff}
+small{color:#53676a;font-size:13px;font-weight:400}
+.card .actions{justify-content:center;gap:6px}
+.card a{font-size:13px;padding:4px 8px}
+.card button{width:100%;padding:8px 0}
+#progress{display:flex;gap:6px;flex-wrap:wrap}
+#progress button{width:36px;padding:6px 1px;font-size:14px}
+#progress button.voted{border-bottom:4px solid #439889}
+#compare{display:flex;gap:5px}
+#compare button{padding:6px 14px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+#totals{color:var(--strong);font-weight:700}
+#detail{margin:12px 0}
+@media(max-width:850px){
+ main{padding:14px}
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .card{padding:5px;gap:5px;border-radius:8px}
+ .card:first-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center}
+ .card:first-child img{width:50%;height:clamp(124px,22vh,185px)}
+ .card:first-child small{width:20%;text-align:center}
+ .card img{height:clamp(126px,36vw,265px)}
+ .card b{flex-wrap:wrap;font-size:12px;justify-content:center;gap:3px}
+ .card button,button{font-size:13px;padding:7px 10px}
+ p{font-size:14px}
+ .card a{font-size:12px}
+ h1{margin-top:15px}
+}
+</style>
+</head>
+<body><main>
+<header><strong>SKIN LAB &nbsp; 2.6</strong><small id="count" aria-live="polite"></small></header>
+<h1>어느 스킨이 원화와 가장 닮았나요?</h1>
+<p>얼굴과 옷의 색, 무늬를 살펴보고 하나를 골라 주세요. 후보 순서는 장면마다 달라집니다.</p>
+<div class="row"><div id="progress" aria-label="장면 선택"></div>
+<div id="compare"><button id="front">앞면</button><button id="back">뒷면</button></div></div>
+<div id="choices"></div>
+<nav><div class="actions"><button id="prev">이전</button><button id="next" class="main">다음 장면</button></div>
+<button id="tie">차이를 모르겠어요</button></nav>
+<footer>
+<div class="row"><div class="actions"><button id="reveal">모델과 점수 보기</button><button id="save" disabled>선택 기록 저장</button></div>
+<small>이 페이지를 닫으면 저장하지 않은 기록은 사라집니다.</small></div>
+<div id="detail" hidden><div id="totals"></div>
+<p>숫자는 CLIP으로 비교한 원화 유사도입니다. 정면과 후면을 2대 1로 반영했어요. 점수는 선호도나 확률을 의미하지 않습니다.</p>
+<small>같은 스킨을 기준으로 정면만 보정했습니다. 모든 후보는 Classic입니다. 각 카드에서 게임용 PNG를 내려받을 수 있어요.</small></div>
+</footer>
+<noscript>비교 화면에는 자바스크립트가 필요합니다.</noscript>
+</main>
+<script>
+"use strict"
+const cases=/*CASES*/[]
+const names={original:"기존",regression:"정면 복원",flow:"무늬 변형",tie:"차이 없음"}
+const el=id=>document.getElementById(id)
+function shuffled(items){
+  for(let j=items.length-1;j>0;j--){
+    const k=Math.floor(Math.random()*(j+1))
+    const previous=items[j]
+    items[j]=items[k]
+    items[k]=previous
+  }
+  return items
+}
+const keys=["original","regression","flow"]
+const permutations=keys.flatMap(k=>{
+  const rest=keys.filter(v=>v!==k)
+  return [[k,...rest],[k,...rest.reverse()]]
+})
+const sequence=cases.map((_,i)=>{if(i%6===0)shuffled(permutations)
+  return [...permutations[i%6]]})
+const votes=cases.map(()=>null)
+let pos=0, side="front", revealed=false, seen=false
+function go(i){pos=i;draw()}
+function choose(k){votes[pos]=votes[pos]===k?null:k;draw()}
+function toggle(btn,on){btn.setAttribute("aria-pressed",String(on))}
+function draw(){
+  const item=cases[pos], n=votes.filter(Boolean).length
+  el("count").textContent="선택 완료  "+n+" / "+cases.length
+  el("progress").replaceChildren()
+  cases.forEach((_,i)=>{
+    const button=document.createElement("button")
+    button.textContent=String(i+1).padStart(2,"0")
+    button.classList.toggle("voted",Boolean(votes[i]))
+    toggle(button,pos===i)
+    button.onclick=()=>go(i)
+    el("progress").append(button)
+  })
+  el("prev").disabled=pos===0
+  el("next").textContent=pos===cases.length-1?"결과 확인":"다음 장면"
+  el("save").disabled=n===0
+  toggle(el("tie"),votes[pos]==="tie")
+  toggle(el("front"),side==="front")
+  toggle(el("back"),side==="back")
+  el("choices").innerHTML='<div class="card"><b>원화 '+(pos+1)+'</b><img alt="참고 원화" src="'+item.ref+'"><small>Classic · 64 × 64</small></div>'
+  sequence[pos].forEach((k,i)=>{
+    const c=item[k],letter="ABC"[i],chosen=votes[pos]===k
+    const card=document.createElement("div")
+    card.className=chosen?"card active":"card"
+    card.innerHTML="<b>"+(revealed?names[k]+" <small>"+c.score.toFixed(4)+"</small>":"후보 "+letter)+'</b><img alt="후보 '+letter+'" src="'+c[side]+'">'
+    const btn=document.createElement("button")
+    btn.textContent=letter+(chosen?" 선택됨":" 선택")
+    toggle(btn,chosen)
+    btn.onclick=()=>choose(k)
+    card.append(btn)
+    if(revealed){
+      const links=document.createElement("div")
+      links.className="actions"
+      links.innerHTML='<a download="skin-'+(pos+1)+'-'+k+'.png" href="'+c.png+'">PNG 저장</a>'
+      card.append(links)
+    }
+    el("choices").append(card)
+  })
+  el("reveal").textContent=revealed?"모델과 점수 숨기기":"모델과 점수 보기"
+  el("detail").hidden=!revealed
+  el("totals").textContent=Object.keys(names).map(k=>names[k]+" "+votes.filter(v=>v===k).length+"표").join("　")
+}
+function reveal(){revealed=!revealed;seen=true;draw()}
+el("prev").onclick=()=>go(Math.max(0,pos-1))
+el("next").onclick=()=>{if(pos<cases.length-1)go(pos+1)
+  else {revealed=true;seen=true;draw();el("detail").scrollIntoView({block:"nearest"})}}
+el("tie").onclick=()=>choose("tie")
+el("front").onclick=()=>{side="front";draw()}
+el("back").onclick=()=>{side="back";draw()}
+el("reveal").onclick=reveal
+el("save").onclick=()=>{
+  const report={version:"2.6",resultsViewed:seen,answers:cases.map((_,i)=>({index:i,order:sequence[i],pick:votes[i]}))}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}))
+  const a=document.createElement("a")
+  a.download="skin-lab-votes.json"
+  a.href=url
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+draw()
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+{
+ "actual": {
+  "I01": "16",
+  "I02": "4",
+  "I03": null,
+  "I04": "27"
+ },
+ "outputs": {
+  "I01": {
+   "detail": null,
+   "full": "16"
+  },
+  "I02": {
+   "detail": "4",
+   "full": "4"
+  },
+  "I03": {
+   "detail": null,
+   "full": null
+  },
+  "I04": {
+   "detail": null,
+   "full": "27"
+  }
+ }
+}

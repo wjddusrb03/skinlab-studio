@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Skin Lab 3.5 · 스킨 컬렉션</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--dark:#123e34;--green:#11664b;--line:#dbe5df;--muted:#526961}
+body{margin:0;color:#182f28;background:#f3f6f2;font:15px/1.55 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{max-width:1360px;margin:auto;padding:0 clamp(14px,3vw,42px)}
+header{background:var(--dark);color:white}
+header .wrap,.tools,.row,.tabs,.angles,.bar{display:flex;align-items:center;gap:8px}
+header .wrap,.tools,.bar{justify-content:space-between;flex-wrap:wrap}
+header .wrap{min-height:70px}
+header b{font:800 19px system-ui;letter-spacing:.13em}
+header em{color:#94edbe;font-style:normal}
+header small{color:#c4e3d8;letter-spacing:.04em}
+button,a{font:inherit;font-weight:650;cursor:pointer;color:var(--green);background:white;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:9px 15px;transition:background .12s}
+button:hover,a:hover{background:#e9f3ef}
+:focus-visible{outline:3px solid #ca742e;outline-offset:3px}
+.tabs{margin:24px 0 8px;gap:6px}
+.tabs button{background:transparent;border:0;color:var(--muted);border-radius:99px}
+.tabs button[aria-pressed=true]{background:#d9eee1;color:#105138}
+h1{font-size:clamp(24px,3.1vw,32px);margin:12px 0 3px;letter-spacing:-.055em}
+p{margin:0;color:var(--muted)}
+.tools{margin:21px 0 17px;gap:12px}
+.row{flex-wrap:wrap}
+.angles{border:1px solid var(--line);background:white;border-radius:11px;padding:3px;gap:0}
+.angles button{border:0;font-size:14px;color:var(--muted);padding:6px 12px;border-radius:8px}
+.angles [aria-pressed=true],#archive{background:var(--dark);color:white}
+#archive:hover{background:var(--green)}
+#before{font-size:14px}
+#before[aria-pressed=true]{background:#fff1d9;color:#8c4808;border-color:#f3bb85}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:white;box-shadow:0px 3px 8px #142d2404}
+.bar{padding:15px 18px 6px;gap:4px}
+h2{font-size:17px;letter-spacing:-.03em;margin:0}
+h2 span{font:700 14px ui-monospace,monospace;margin-right:10px;color:#398463}
+.bar a{font-size:13px;padding:6px 10px}
+.pair{display:grid;grid-template-columns:55% 45%;padding:0 9px 9px 0;align-items:center}
+img,canvas{display:block;width:100%;object-fit:contain;aspect-ratio:3/4}
+img{aspect-ratio:11/12}
+canvas{cursor:grab;touch-action:pan-y;background:linear-gradient(180deg,#fff,#f7faf8);border-radius:12px}
+canvas:active{cursor:grabbing}
+article p{padding:12px 16px;font-size:13px;border-top:1px solid #eef2ee}
+footer{font-size:13px;color:var(--muted);padding:23px 0 32px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:1050px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#gallery{grid-template-columns:1fr;gap:14px}.pair{max-width:420px;margin:auto}.tools{margin:15px 0}header .wrap{min-height:58px}header small{font-size:11px}body{font-size:14px}#archive{text-align:center;width:100%}.angles button{padding:7px 10px}.tabs{margin:16px 0 6px}h1{margin-top:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>SKIN LAB <em>3.5</em></b><small>CLASSIC　64 × 64</small></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="컬렉션"><button id="new">새 원화 6장</button><button id="fixed">내 확정본 6장</button></nav>
+<h1 id="title" aria-live="polite"></h1>
+<p id="intro"></p>
+<div class="tools"><div class="row">
+<div class="angles" aria-label="전체 보기 방향" role="group"><button id="front">앞면</button><button id="angle">사선</button><button id="back">뒷면</button></div>
+<button id="before">보정 전 보기</button></div>
+<a id="archive"></a></div>
+<section id="gallery" aria-label="원화와 스킨"></section>
+<footer>스킨을 좌우로 드래그하면 회전합니다. 방향 버튼으로 여섯 장을 한 번에 돌릴 수 있어요.<br>PNG는 게임용 스킨입니다. 모든 이미지가 이 파일 안에 들어 있어요.</footer>
+</main>
+<noscript>파일을 내려받아 자바스크립트를 지원하는 브라우저로 열어 주세요.</noscript>
+<script>
+'use strict'
+const data=/*BUNDLE*/null
+/*RENDER*/
+const $=id=>document.getElementById(id)
+const groups=data.sets, angles={front:0,angle:.48,back:Math.PI}
+let group='New', before=false, view='angle', cards=[]
+const press=(el,on)=>el.setAttribute('aria-pressed',String(on))
+const decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+function draw(card){
+ const {canvas,angle,rgba}=card
+ const w=canvas.width,h=canvas.height
+ const ctx=canvas.getContext('2d')
+ const image=ctx.createImageData(w,h)
+ image.data.set(render(rgba,data.model,w,h,angle,0))
+ ctx.putImageData(image,0,0)
+}
+function showDirection(id){
+ view=id
+ for(const key in angles)press($(key),key===view)
+ for(const card of cards){card.angle=angles[id];draw(card)}
+}
+function node(parent,tag,cls,text){
+ const el=document.createElement(tag)
+ if(cls)el.className=cls
+ if(text)el.textContent=text
+ parent.append(el)
+ return el
+}
+function add(item,i){
+ const raw=before?item.before:item.skin
+ const box=node($('gallery'),'article'),bar=node(box,'div','bar')
+ const heading=node(bar,'h2')
+ node(heading,'span','',String(i+1).padStart(2,'0'))
+ heading.append(item.name)
+ const link=node(bar,'a','','PNG 저장')
+ link.href='data:image/png;base64,'+raw.png
+ link.download=(before?'Before':group)+'_'+item.file
+ link.setAttribute('aria-label',item.name+' PNG 저장')
+ const pair=node(box,'div','pair')
+ const ref=node(pair,'img')
+ ref.src='data:image/png;base64,'+item.ref;ref.alt=item.name+' 원화'
+ const canvas=node(pair,'canvas')
+ canvas.width=300;canvas.height=400
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label',item.name+' 3D 스킨')
+ const card={canvas,angle:angles[view],rgba:decode(raw.raw)}
+ cards.push(card)
+ let start=null,frame=null
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start={x:e.clientX,angle:card.angle}}
+ canvas.onpointermove=e=>{
+  if(!start)return
+  card.angle=start.angle+(e.clientX-start.x)*.022
+  for(const key in angles)press($(key),false)
+  if(frame===null)frame=requestAnimationFrame(()=>{frame=null;draw(card)})
+ }
+ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{start=null}
+ if(item.note)node(box,'p','',before?(item.before.raw===item.skin.raw?'보정 후와 같습니다.':'색과 길이를 보정하기 전의 모습입니다.'):item.note)
+}
+function refresh(){
+ const set=groups[group],fixed=group==='Confirmed'
+ press($('new'),!fixed);press($('fixed'),fixed)
+ $('before').hidden=fixed
+ press($('before'),before)
+ $('before').textContent=before?'보정 후 보기':'보정 전 보기'
+ $('title').textContent=fixed?'내가 고른 여섯 가지 조합':before?'원화 보정 전의 첫 결과':'새 원화로 만든 여섯 가지 스킨'
+ $('intro').textContent=fixed?'3.3과 3.4에서 유지한 확정본이에요. 저장해 둔 원본 PNG를 그대로 받을 수 있어요.':before?'3.0 의상과 3.2 머리를 조합한 결과예요. 02와 06은 보정 전후가 같아요.':'왼쪽은 새로 만든 원화, 오른쪽은 자동 생성한 스킨이에요. 01·03·04·05는 원화에서 색이나 옷 길이를 다시 읽었어요.'
+ const zip=$('archive')
+ zip.hidden=before
+ zip.download='SkinLab35_'+group+'.zip'
+ zip.href='data:application/zip;base64,'+set.archive
+ zip.textContent=fixed?'내 확정본 6장 ZIP 저장':'새 스킨 6장 ZIP 저장'
+ $('gallery').replaceChildren();cards=[]
+ set.items.forEach(add)
+ showDirection(view)
+}
+for(const key in angles)$(key).onclick=()=>showDirection(key)
+$('new').onclick=()=>{group='New';before=false;refresh()}
+$('fixed').onclick=()=>{group='Confirmed';before=false;refresh()}
+$('before').onclick=()=>{if(group==='New'){before=!before;refresh()}}
+refresh()
+</script>
+</body>
+</html>

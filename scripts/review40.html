@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Skin Lab 4.0 · 스킨 비교</title>
+<style>
+:root {
+  --ink:#162e27; --sub:#536b62; --green:#106447; --deep:#0d523b;
+  --paper:#f5f8f5; --line:#dae5dd; --wash:#e3f3e9;
+  font:15px/1.56 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink); background:var(--paper); letter-spacing:-.02em;
+}
+* { box-sizing:border-box }
+body,h1,h2,p,figure,ul { margin:0 }
+body { word-break:keep-all; overflow-wrap:anywhere }
+button,a,summary { cursor:pointer; -webkit-tap-highlight-color:transparent }
+button,a { color:inherit; font:inherit; font-weight:650; text-decoration:none; letter-spacing:inherit }
+button { background:none; padding:0; border:0 }
+button:focus-visible,a:focus-visible,summary:focus-visible {
+  outline:3px solid #ec9a2b; outline-offset:2px
+}
+svg { display:block; width:18px; height:18px; fill:none; stroke:currentColor;
+  stroke-linecap:round; stroke-linejoin:round; stroke-width:1.75; flex-shrink:0 }
+main { width:min(1200px,94%); margin:auto; padding:16px 0 24px }
+header,nav,.brand,.toolbar,.title,.controls,.tabs,figcaption,a,.result,footer,summary {
+  display:flex; align-items:center; gap:10px
+}
+header,.toolbar,figcaption,footer,summary { justify-content:space-between }
+.brand { gap:12px }
+.brand svg { width:31px; height:31px; stroke:none }
+.brand b { font:800 19px/1.15 ui-monospace,Consolas,monospace; letter-spacing:.055em }
+.brand b span { color:var(--green) }
+h1 { font-size:15px; line-height:1.3; color:var(--sub); padding-left:12px; border-left:1px solid #b7cabf }
+nav { gap:6px }
+#status,#num,.code,output { font:600 14px/1.4 ui-monospace,Consolas,monospace; letter-spacing:.01em }
+#status { color:var(--sub); padding-right:8px; white-space:nowrap }
+nav button,a {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  border:1px solid #cddcd1; background:white; border-radius:8px; font-size:13px; padding:6px 11px
+}
+nav button { min-height:36px }
+#next { color:white; border-color:var(--green); background:var(--green) }
+nav button:hover,a:hover { background:var(--wash) }
+#next:hover { background:var(--deep) }
+#list {
+  margin:14px -3px 0; padding:3px 3px 6px; display:flex; gap:7px; overflow-x:auto;
+  scrollbar-width:thin; scrollbar-color:#a4bdb1 transparent; scroll-snap-type:x proximity
+}
+#list button {
+  display:flex; flex:1 0 77px; min-width:0; gap:8px; justify-content:center;
+  align-items:center; border-radius:10px; background:white; border:1px solid var(--line);
+  padding:6px 4px; color:var(--sub); scroll-snap-align:center
+}
+#list button:hover { border-color:#8dba9d }
+#list img { height:42px; width:32px; object-fit:contain; border-radius:4px }
+#list button[aria-pressed=true] {
+  color:var(--deep); background:var(--wash); border-color:var(--green);
+  box-shadow:inset 0 0 0 1px var(--green)
+}
+.code { font-size:13px }
+.toolbar { margin:13px 0 12px; flex-wrap:wrap }
+.title { min-width:0 }
+#num { color:var(--green); padding:4px 8px; background:#dfede3; border-radius:6px }
+h2 { font-size:clamp(21px,2.2vw,27px); letter-spacing:-.046em; line-height:1.35 }
+.tabs { border-radius:10px; border:1px solid var(--line); padding:3px; background:white; gap:2px }
+.tabs button {
+  white-space:nowrap; color:var(--sub); padding:6px 13px; border-radius:7px; font-size:14px
+}
+.tabs button:hover { background:var(--wash) }
+.tabs button[aria-pressed=true] { background:var(--green); color:white }
+#cards {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+  grid-template-areas:"art old new" "traits review review"
+}
+figure,.traits,.review,details { background:white; border:1px solid var(--line); border-radius:15px }
+figure { overflow:hidden; display:flex; flex-direction:column }
+.ref { grid-area:art }
+.previous { grid-area:old }
+.current { grid-area:new; border-color:#9ac8ad }
+figcaption { padding:11px 15px; min-height:58px; line-height:1.4; gap:4px }
+figcaption strong { font-size:16px }
+figcaption small { font-size:13px; color:var(--sub) }
+.current figcaption strong,a { color:var(--green) }
+.frame {
+  height:clamp(260px,44vh,480px); width:100%; display:flex; overflow:hidden;
+  justify-content:center; align-items:center; background:#ebf1ed;
+  background-image:radial-gradient(#d8e3db .85px,transparent .85px); background-size:14px 14px;
+  border-top:1px solid #e5ece7
+}
+.ref .frame { background:white; padding:7px }
+.frame img { display:block; width:100%; height:100%; object-fit:contain }
+#cards[data-zoom=head] .frame img { transform:scale(2.45); transform-origin:50% 6% }
+#cards[data-zoom=head] #artBox img { transform-origin:50% 1% }
+#cards[data-zoom=upper] .frame img { transform:scale(2); transform-origin:50% 43% }
+#cards[data-zoom=lower] .frame img { transform:scale(2); transform-origin:50% 88% }
+.traits,.review { padding:15px 18px }
+.traits { grid-area:traits }
+.review { grid-area:review; background:#e6f3ea; border-color:#d4e9dc }
+.result,.traits strong { color:var(--deep); font-size:14px }
+.result { gap:8px; flex-wrap:wrap }
+.result svg { width:16px; height:16px }
+#choice { border-left:1px solid #adceb9; font-size:14px; padding-left:10px; font-weight:700 }
+#note { margin-top:5px; line-height:1.65; white-space:pre-line }
+#features { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; padding:0; list-style:none }
+#features li { background:#f1f5f2; padding:3px 8px; border-radius:5px; color:#385849; font-size:13px }
+.extras { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:12px; margin-top:12px }
+details { border-radius:12px; font-size:14px }
+summary { padding:12px 17px; font-weight:700; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary svg { color:var(--sub) }
+details[open] summary svg { transform:rotate(180deg) }
+details p { color:var(--sub); padding:0 17px 13px }
+.scores { display:flex; gap:8px; margin:0 16px 10px }
+.scores div { flex:1; background:var(--paper); padding:9px 12px; border-radius:8px; font-size:13px }
+output { display:block; margin-top:3px; font-size:17px; color:var(--green) }
+footer { margin-top:14px; font-size:12px; color:var(--sub); flex-wrap:wrap }
+[hidden] { display:none!important }
+@media (max-width:950px) {
+  main { width:96% }
+  figcaption { padding:9px 11px }
+  figcaption strong { font-size:15px }
+  .tabs button { padding:6px 10px }
+  .frame { height:clamp(250px,38vh,370px) }
+  #cards,.extras { gap:8px }
+  .extras { margin-top:8px }
+}
+@media (max-width:740px) {
+  main { width:94%; padding-top:10px }
+  .brand { gap:7px }
+  .brand b { font-size:16px }
+  .brand svg { width:25px; height:25px }
+  h1,nav button span,footer .keys { display:none }
+  nav button { width:36px; padding:0 }
+  #status { font-size:13px; padding-right:3px }
+  #list { margin-top:8px; gap:5px }
+  #list button { flex-basis:68px; gap:4px; padding:5px 2px }
+  #list img { height:33px; width:25px }
+  .toolbar { margin:7px 0 9px; gap:8px }
+  .controls { width:100%; gap:6px }
+  .tabs { flex:1; padding:2px; gap:0 }
+  .tabs button { flex:1; padding:7px 0; font-size:13px }
+  #cards { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"art traits" "old new" "review review" }
+  figure,.traits,.review { border-radius:11px }
+  .frame { height:clamp(175px,29vh,310px) }
+  .ref .frame { height:clamp(145px,20vh,190px); padding:3px; flex:auto }
+  .ref { align-self:start }
+  figcaption { min-height:0; padding:8px; flex-wrap:wrap; justify-content:center; gap:6px }
+  figcaption strong,.result,#choice { font-size:13px }
+  .ref small { display:none }
+  a { padding:6px 9px; font-size:12px }
+  .traits { align-self:stretch; padding:10px }
+  #features { gap:4px; margin-top:5px }
+  #features li { font-size:12px; padding:3px 5px }
+  .review { font-size:14px; padding:12px }
+  .extras { grid-template-columns:1fr }
+  footer { justify-content:center }
+}
+@media (max-width:540px) {
+  .previous figcaption,.current figcaption { flex-direction:column }
+  .previous a,.current a { width:100% }
+}
+@media (max-width:360px) {
+  .controls { flex-direction:column; gap:4px }
+  .tabs { width:100% }
+  .brand svg { display:none }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#146148" d="M0 4h12v8h8v8h8v12H0z"/><path fill="#50aa74" d="M16 0h16v16h-8V8h-8z"/><path fill="#bde9b1" d="M5 17h5v5H5zm10 0h5v5h-5z"/></svg>
+      <b>SKIN LAB <span>4.0</span></b>
+      <h1>스킨 비교</h1>
+    </div>
+    <nav aria-label="캐릭터 이동">
+      <span id="status"></span>
+      <button id="prev" aria-label="이전 캐릭터" title="이전 캐릭터 (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>이전</span></button>
+      <button id="next" aria-label="다음 캐릭터" title="다음 캐릭터 (→)"><span>다음</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </nav>
+  </header>
+  <div id="list" role="group" aria-label="캐릭터 선택"></div>
+  <div class="toolbar">
+    <div class="title" aria-live="polite" aria-atomic="true"><span id="num"></span><h2 id="name"></h2></div>
+    <div class="controls">
+      <div id="face" class="tabs" role="group" aria-label="두 스킨의 방향">
+        <button id="front">앞면</button><button id="back">뒷면</button><button id="left">왼쪽</button><button id="right">오른쪽</button>
+      </div>
+      <div id="zoom" class="tabs" role="group" aria-label="원화와 두 스킨의 확대 영역">
+        <button id="full">전체</button><button id="head">머리</button><button id="upper">상체</button><button id="lower">하체</button>
+      </div>
+    </div>
+  </div>
+  <section id="cards" aria-label="원화와 스킨 비교" data-zoom="full">
+    <figure class="ref">
+      <figcaption><strong>참고 원화</strong><small>방향 고정</small></figcaption>
+      <div class="frame" id="artBox"><img id="art" alt="참고 원화"></div>
+    </figure>
+    <figure class="previous">
+      <figcaption><strong>3.8 기준본</strong><a id="oldP" download><svg aria-hidden="true"><use href="#download"/></svg>PNG 저장</a></figcaption>
+      <div class="frame" id="oldBox"><img id="old" alt="3.8 기준본"></div>
+    </figure>
+    <figure class="current">
+      <figcaption><strong>4.0 실험작</strong><a id="newP" download><svg aria-hidden="true"><use href="#download"/></svg>PNG 저장</a></figcaption>
+      <div class="frame" id="newBox"><img id="new" alt="4.0 실험작"></div>
+    </figure>
+    <aside class="traits">
+      <strong>원화에서 읽은 특징</strong><ul id="features"></ul>
+    </aside>
+    <article class="review">
+      <div class="result">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8m-8 4h5"/></svg>
+        <strong>AI 비교 의견</strong><span id="choice"></span>
+      </div>
+      <p id="note"></p>
+    </article>
+  </section>
+  <div class="extras">
+    <details id="diagnostic">
+      <summary>원화와의 유사도 · CLIP<svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <div class="scores">
+        <div>3.8 기준본<output id="scoreA"></output></div>
+        <div>4.0 실험작<output id="scoreB"></output></div>
+      </div>
+      <p>원화와 각 스킨의 Blender 렌더를 CLIP으로 비교했습니다. 앞면과 뒷면의 유사도를 2 대 1 비율로 반영했습니다. 수치가 높을수록 원화와 시각적으로 가깝다는 뜻입니다. 완성도나 사용자 선호를 나타내는 점수는 아닙니다.</p>
+    </details>
+    <details id="method">
+      <summary>실험 과정과 한계<svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <p>기준본은 3.8에서 자동 보완을 보류한 창작 원화의 스킨입니다. 4.0에서는 AI가 먼저 원화의 특징을 읽고 로컬 코드가 64 × 64 Classic 텍스처를 그렸습니다. 별도의 모델 학습은 없었습니다.</p>
+      <p>Blender로 두 스킨을 네 방향에서 렌더링하고 별도의 AI 검토 단계에서 원화와 비교했습니다. 뒷면은 원화에서 보이는 단서를 바탕으로 추정했습니다. 원화는 방향이 고정되며 확대하면 세 이미지가 함께 바뀝니다.</p>
+    </details>
+  </div>
+  <footer><span>저장 형식 · Classic 64 × 64 PNG</span><span class="keys">← → 키로 캐릭터 이동</span></footer>
+  <noscript>자바스크립트를 사용할 수 있는 브라우저에서 파일을 열어 주세요.</noscript>
+</main>
+<script>
+"use strict";
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id);
+const items=data.items;
+const png=raw=>"data:image/png;base64,"+raw;
+const controls=id=>Array.from($(id).querySelectorAll("button"));
+const faceButtons=controls("face"),zoomButtons=controls("zoom");
+let index=0,side=0;
+function select(buttons,active) {
+  buttons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===active)));
+}
+function setFace(i) {
+  side=i;
+  const item=items[index];
+  select(faceButtons,i);
+  for (const [id,key,label] of [["old","a","3.8 기준본"],["new","b","4.0 실험작"]]) {
+    $(id).alt=[item.name,label,faceButtons[i].textContent].join(" ");
+    $(id).src=png(item[key].views[i]);
+  }
+}
+function setZoom(i) {
+  select(zoomButtons,i);
+  $("cards").dataset.zoom=zoomButtons[i].id;
+}
+function show(i) {
+  index=(i+items.length)%items.length;
+  const item=items[index];
+  const buttons=controls("list");
+  select(buttons,index);
+  const strip=$("list"),button=buttons[index];
+  const x=button.getBoundingClientRect(),bounds=strip.getBoundingClientRect();
+  if (x.left<bounds.left || x.right>bounds.right) {
+    strip.scrollLeft+=(x.left+x.right-bounds.left-bounds.right)/2;
+  }
+  $("status").textContent=(index+1)+" / "+items.length;
+  $("num").textContent=item.code;
+  $("name").textContent=item.name;
+  $("art").alt=item.name+" 참고 원화";
+  $("art").src=png(item.art);
+  $("features").replaceChildren(...item.features.map(text=>{
+    const li=document.createElement("li");
+    li.textContent=text;
+    return li;
+  }));
+  $("choice").textContent=item.choice==="a"?"3.8 기준본 추천":"4.0 실험작 추천";
+  $("note").textContent=item.note;
+  for (const [id,key,label,suffix] of [["oldP","a","3.8 기준본","previous"],["newP","b","4.0 실험작","4.0"]]) {
+    const link=$(id),variant=item[key];
+    link.href=png(variant.png);
+    link.download=item.code+"_"+suffix+"_classic.png";
+    link.title=[item.name,label,"Classic 64 × 64 PNG 저장"].join(" ");
+    link.setAttribute("aria-label",link.title);
+    $("score"+key.toUpperCase()).textContent=Number.isFinite(variant.score)?variant.score.toFixed(4):"측정값 없음";
+  }
+  setFace(side);
+}
+items.forEach((item,i)=>{
+  const button=document.createElement("button");
+  const img=document.createElement("img");
+  const code=document.createElement("span");
+  button.title=item.code+" "+item.name;
+  button.setAttribute("aria-label",button.title);
+  img.alt="";
+  img.src=png(item.art);
+  code.className="code";
+  code.textContent=item.code;
+  button.append(img,code);
+  button.addEventListener("click",()=>show(i));
+  $("list").append(button);
+});
+faceButtons.forEach((button,i)=>button.addEventListener("click",()=>setFace(i)));
+zoomButtons.forEach((button,i)=>button.addEventListener("click",()=>setZoom(i)));
+$("prev").addEventListener("click",()=>show(index-1));
+$("next").addEventListener("click",()=>show(index+1));
+document.addEventListener("keydown",event=>{
+  if (event.defaultPrevented||event.ctrlKey||event.altKey||event.metaKey||event.shiftKey) return;
+  if (event.key==="ArrowLeft"||event.key==="ArrowRight") {
+    event.preventDefault();
+    show(index+(event.key==="ArrowLeft"?-1:1));
+  }
+});
+setZoom(0);
+show(0);
+</script>
+</body>
+</html>

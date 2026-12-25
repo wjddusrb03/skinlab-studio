@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Skin Lab 2.7 · 원화와 비교</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132d32;--muted:#53666b;--green:#006b58;--line:#ccd7d3;--fog:#eef2ee}
+body{margin:0;background:#f7f8f4;color:var(--ink);font:16px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1510px;margin:auto;padding:21px 3vw 38px}
+header,nav,.bar,.tools,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,.bar{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+strong{font:bold 16px monospace;letter-spacing:.1em}
+strong:before{display:inline-block;content:"";background:var(--green);height:13px;width:13px;box-shadow:5px -4px #87c8b2;margin:0 16px 0 2px}
+h1{font-size:clamp(23px,3vw,36px);line-height:1.25;letter-spacing:-.045em;margin:22px 0 5px}
+p,small{color:var(--muted);margin:4px 0 14px}
+small{font-size:13px;display:block;margin:0}
+button,a{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:var(--green);color:var(--green)}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #f4a132;outline-offset:3px}
+.tools button{font-size:14px;padding:6px 12px}
+#pager button{font-size:14px;padding:6px 10px;font-variant-numeric:tabular-nums}
+#pager button.answered{box-shadow:inset 0 -4px #85cfba}
+#cards{display:grid;grid-template-columns:1.1fr repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+#cards.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{background:white;display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid #dde6e1;border-radius:12px;min-width:0}
+article.selected{box-shadow:inset 0 0 0 2px var(--green)}
+article b{display:flex;align-items:center;justify-content:space-between;font-size:14px;min-height:24px;gap:4px;flex-wrap:wrap}
+article b small{font-weight:400;font-size:12px}
+article img{display:block;background:var(--fog);width:100%;height:clamp(200px,39vh,424px);object-fit:contain;border-radius:7px}
+article:first-child img{background:white}
+article button{padding:7px 4px;width:100%;margin-top:auto}
+article a{font-size:13px;display:block;text-align:center;padding:4px}
+#hint{font-size:14px;color:var(--muted)}
+footer{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+#results{padding:16px;background:#e6f1eb;border-radius:12px;margin-top:15px}
+#summary{white-space:pre-wrap;font-weight:600;user-select:all;overflow-wrap:anywhere}
+#results p{margin-top:10px;font-size:14px}
+@media(max-width:950px){
+ main{padding:12px}
+ #cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr 1fr;text-align:center;align-items:center}
+ article:first-child img{height:clamp(145px,24vh,205px)}
+ article{padding:5px;gap:5px}
+ article b{font-size:12px;justify-content:center}
+ article img{height:clamp(120px,32vw,246px)}
+ button,.tools button,#pager button{font-size:13px;padding:6px 8px}
+ .tools{gap:5px}p{font-size:14px}
+}
+@media(max-width:510px){
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ article img{height:148px}
+ article:first-child img{height:142px}
+ h1{margin-top:12px}main{padding:9px}
+}
+#cards.wardrobe{grid-template-columns:1.12fr repeat(3,minmax(0,1fr))}
+@media(max-width:950px){#cards.wardrobe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){#cards.wardrobe article img{height:134px} #cards.wardrobe article:first-child img{height:175px}}
+</style>
+</head>
+<body><main>
+<header><strong>SKIN LAB &nbsp; 2.7</strong><div id="modes" class="tools">
+<button>완성본 비교</button><button>같은 시드 42</button><button>같은 시드 43</button>
+</div></header>
+<h1>원화와 가장 닮은 스킨은 어느 쪽인가요?</h1>
+<p id="guide"></p>
+<nav><div id="pager" class="tools" aria-label="원화 번호"></div>
+<div class="tools"><span id="count" aria-live="polite"></span><button id="front">앞면</button><button id="back">뒷면</button></div></nav>
+<section id="cards"></section>
+<div class="bar"><div class="actions"><button id="previous">이전</button><button id="next" class="primary">다음 원화</button></div>
+<button id="tie">차이를 모르겠어요</button></div>
+<footer><div class="bar"><div class="actions"><button id="reveal">결과와 모델 공개</button><button id="save">선택 기록 저장</button></div>
+<span id="hint">선택 내용은 외부로 전송되지 않습니다.</span></div>
+<section id="results" hidden><div id="summary"></div>
+<p id="reason"></p>
+<div class="actions"><button id="copy">결과 텍스트 복사</button><span id="message" role="status"></span></div>
+</section>
+</footer><noscript>브라우저에서 자바스크립트를 허용해야 비교할 수 있습니다.</noscript></main>
+<script>
+"use strict"
+const dataset=/*SKIN_DATA*/null
+const $=id=>document.getElementById(id)
+const wardrobe=dataset.version==="2.8"
+const version=wardrobe?"2.8":"2.7"
+if(wardrobe){
+ document.title="Skin Lab 2.8 · 선택한 스킨과 비교"
+ $("modes").replaceChildren()
+ document.querySelector("header strong").textContent="SKIN LAB   2.8"
+ document.querySelector("h1").textContent="어느 버전의 옷과 얼굴이 가장 마음에 드나요?"
+ $("cards").classList.add("wardrobe")
+}
+const names=wardrobe?{selected:"내 선택",coat:"상의 맞춤",full:"전체 맞춤",tie:"차이 없음"}:{previous:"기존 추천",paired:"신규 원본",restore:"신규 복원",texture:"신규 변형",old42:"기존",new42:"신규",old43:"기존",new43:"신규",tie:"차이 없음"}
+const sets=wardrobe?[["selected","coat","full"]]:[["previous","paired","restore","texture"],["old42","new42"],["old43","new43"]]
+const labels=wardrobe?["옷과 얼굴 비교"]:["완성본","시드 42","시드 43"]
+const storageKey="skinlab-"+version.replace(".","")+"-"+dataset.id
+const samples=dataset.cases
+function shuffle(a){
+ for(let j=a.length-1;j>0;j--){
+   const k=Math.floor(Math.random()*(j+1))
+   const t=a[j]
+   a[j]=a[k]
+   a[k]=t
+ }
+ return a
+}
+function initial(){
+ return sets.map(keys=>{
+   if(wardrobe&&samples.length===6){
+     const orders=shuffle(keys.flatMap(k=>{
+       const other=keys.filter(v=>v!==k)
+       return [[k,...other],[k,...other.reverse()]]
+     }))
+     return orders.map(order=>({order,pick:null,seen:false,changedAfterReveal:false}))
+   }
+   const base=shuffle(keys.slice())
+   return shuffle(samples.map((_,i)=>({order:base.map((_,j)=>base[(j+i)%base.length]),pick:null,seen:false,changedAfterReveal:false})))
+ })
+}
+function validate(value){
+ return Array.isArray(value)&&value.length===sets.length&&value.every((mode,m)=>
+  Array.isArray(mode)&&mode.length===samples.length&&mode.every(v=>Array.isArray(v.order)&&v.order.length===sets[m].length&&
+  sets[m].every(k=>v.order.includes(k))&&(v.pick===null||v.pick==="tie"||sets[m].includes(v.pick))&&
+  typeof v.seen==="boolean"&&typeof v.changedAfterReveal==="boolean"))
+}
+let records=initial()
+try{
+ const previous=JSON.parse(localStorage.getItem(storageKey))
+ if(validate(previous))records=previous
+}catch{}
+let mode=0,index=0,side="front",visible=false
+function persist(){
+ try{
+  localStorage.setItem(storageKey,JSON.stringify(records))
+  $("hint").textContent="이 브라우저에만 자동 저장됩니다. 외부로 전송되지 않아요."
+ }catch{$("hint").textContent="창을 닫기 전 선택 기록을 파일로 저장하세요."}
+}
+function choice(k){
+ const answer=records[mode][index]
+ answer.pick=answer.pick===k?null:k
+ answer.changedAfterReveal=answer.seen
+ draw()
+}
+function report(m){
+ const votes=records[m]
+ const summary=[...sets[m],"tie"].map(k=>names[k]+" "+votes.filter(v=>v.pick===k).length+"표")
+ const details=votes.map((v,i)=>(i+1)+"번 "+(names[v.pick]||"미선택")+(v.changedAfterReveal&&v.pick?"*":""))
+ return labels[m]+"  ·  "+summary.join(" / ")+"\n"+details.join(", ")
+}
+function textResult(){
+ return "Skin Lab "+version+"\n"+sets.map((_,m)=>records[m].some(v=>v.pick)||m===mode?report(m):"").filter(Boolean).join("\n\n")+(records.flat().some(v=>v.changedAfterReveal&&v.pick)?"\n* 결과 공개 후 선택":"")
+}
+function press(button,on){button.setAttribute("aria-pressed",String(on))}
+function move(i){index=i;visible=false;draw()}
+function selectMode(m){mode=m;side="front";move(0)}
+function show(){visible=!visible;draw()}
+function draw(){
+ const votes=records[mode],v=votes[index],item=samples[index]
+ if(visible)v.seen=true
+ persist()
+ $("message").textContent=""
+ $("guide").textContent=wardrobe?"지난번 고른 스킨과 새로 맞춘 두 버전을 섞었어요. 앞뒤를 살펴보고 가장 마음에 드는 후보를 골라 주세요.":mode===0?"원화 6장마다 네 후보에서 하나씩 고르세요. 위의 시드 비교에서는 보정 전 두 생성 모델을 직접 비교할 수 있어요.":"같은 원화와 설명, 같은 시드에서 만든 두 스킨입니다. 두 후보 모두 도안과 정면 보정을 껐습니다."
+ $("count").textContent="선택 "+votes.filter(v=>v.pick).length+" / "+votes.length
+ Array.from($("modes").children).forEach((button,m)=>{button.onclick=()=>selectMode(m);press(button,m===mode)})
+ $("pager").replaceChildren()
+ votes.forEach((entry,i)=>{
+  const b=document.createElement("button")
+  b.textContent=String(i+1).padStart(2,"0")
+  b.onclick=()=>move(i)
+  b.classList.toggle("answered",!!entry.pick)
+  press(b,index===i)
+  $("pager").append(b)
+ })
+ press($("front"),side==="front")
+ press($("back"),side==="back")
+ press($("tie"),v.pick==="tie")
+ $("previous").disabled=index===0
+ $("next").textContent=index===samples.length-1?"결과 확인":"다음 원화"
+ $("save").disabled=!records.some(group=>group.some(r=>r.pick))
+ const cards=$("cards")
+ cards.classList.toggle("two",mode!==0)
+ cards.innerHTML='<article><b>원화 '+(index+1)+'</b><img alt="참고 원화" src="'+item.ref+'"><small>Classic · 64×64</small></article>'
+ v.order.forEach((k,i)=>{
+  const c=item[k],letter="ABCD"[i],card=document.createElement("article")
+  card.classList.toggle("selected",v.pick===k)
+  card.innerHTML="<b>"+(visible?names[k]+" <small>"+c.score.toFixed(4)+"</small>":"후보 "+letter)+'</b><img alt="후보 '+letter+'" src="'+c[side]+'">'
+  const b=document.createElement("button")
+  b.textContent=letter+(v.pick===k?" 선택됨":" 선택")
+  b.onclick=()=>choice(k)
+  press(b,v.pick===k)
+  card.append(b)
+  if(visible){
+   const a=document.createElement("a")
+   a.href=c.png
+   a.download="skin-"+(index+1)+"-"+k+".png"
+   a.textContent="PNG 저장"
+   card.append(a)
+  }
+  cards.append(card)
+ })
+ $("reveal").textContent=visible?"결과 숨기기":"결과와 모델 공개"
+ $("results").hidden=!visible
+ $("summary").textContent=visible?textResult():""
+ $("reason").textContent=(wardrobe?"내 선택은 2.7에서 고른 스킨입니다. 상의 맞춤은 머리와 하의를 그대로 두고, 전체 맞춤은 인식할 수 있는 부위만 새로 그립니다. ":mode===0?"기존 추천은 도안도 후보에 넣었습니다. 신규 세 버전은 도안을 끈 같은 스킨의 원본, 정면 복원, 무늬 변형입니다. 1번과 4번의 원화 재인식 실험은 별도 ZIP에 담았습니다. ":"기존은 pa_v4, 신규는 paired_v27입니다. ")+"숫자는 원화와의 CLIP 유사도입니다. 사람의 선호를 뜻하지 않습니다. 결과를 복사하면 원화별 선택도 함께 담깁니다."
+}
+$("next").onclick=()=>{if(index+1<samples.length)move(index+1)
+ else{visible=true;draw();$("results").scrollIntoView({block:"nearest"})}}
+$("previous").onclick=()=>move(Math.max(0,index-1))
+$("tie").onclick=()=>choice("tie")
+$("front").onclick=()=>{side="front";draw()}
+$("back").onclick=()=>{side="back";draw()}
+$("reveal").onclick=show
+$("save").onclick=()=>{
+ const data={version,dataset:dataset.id,groups:labels.map((label,m)=>({label,answers:records[m].map((v,i)=>({index:i,...v}))}))}
+ const file=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}))
+ const a=document.createElement("a")
+ a.download="skin-lab-"+version.replace(".","")+"-votes.json"
+ a.href=file
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(file),1000)
+}
+$("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText(textResult());$("message").textContent="원화별 선택을 복사했어요."}
+ catch{const range=document.createRange()
+ range.selectNodeContents($("summary"))
+ const selection=window.getSelection()
+ selection.removeAllRanges()
+ selection.addRange(range)
+ $("message").textContent="선택한 문장을 Ctrl+C로 복사하세요."}
+}
+draw()
+</script></body></html>

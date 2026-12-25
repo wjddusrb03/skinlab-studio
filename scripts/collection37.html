@@ -1,0 +1,134 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skin Lab 3.7 · 부위별 판독 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#173732;font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.015em}main{max-width:1140px;width:94%;margin:auto;padding-bottom:28px}header,.row,nav,.picks,.tabs,.votes,.panel{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{padding:19px 0 14px}header strong{font:800 18px ui-monospace,Consolas,monospace;letter-spacing:.1em}header strong:before{content:"";display:inline-block;background:#107359;width:12px;height:12px;box-shadow:5px -5px 0 #a2d6b0;margin:0 13px 0 1px}header span{color:#167456}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(22px,3vw,31px);letter-spacing:-.045em;line-height:1.3;margin-bottom:6px}h2{font-size:20px;letter-spacing:-.03em}h3{font-size:16px}p,.sub,footer,small{color:#51695f;font-size:14px}small{font-size:13px}button,select{color:inherit;font:inherit;font-weight:650;font-size:14px;background:white;border:1px solid #d6e0db;border-radius:9px;padding:8px 13px;cursor:pointer}button:hover,select:hover{background:#e7f2ed}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c77a1b;outline-offset:3px}button[aria-pressed=true],.dark{color:white;background:#105b49;border-color:#105b49}.dark:hover{background:#174033}button:disabled{cursor:default;opacity:.55}.top{border-radius:16px;background:#fff;border:1px solid #dae3df;padding:19px 21px}.tabs,.picks{justify-content:flex-start;gap:6px}.tabs button{padding:7px 12px}.picks{margin-top:13px}.picks button{padding:6px 11px;min-width:46px;font:600 14px/1.55 ui-monospace,monospace}.picks .done:after{content:"✓";margin-left:4px;color:#23ac7b}.picks .done[aria-pressed=true]:after{color:white}.line{height:4px;background:#e0e8e2;margin:13px 0 0;border-radius:4px;overflow:hidden}#progress{background:#298667;height:100%;width:0}.mainhead{margin:15px 0 10px}.mainhead .tabs button{padding:6px 11px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:1px solid #dce6df;border-radius:15px;background:#fff;overflow:hidden}.frame{height:clamp(238px,35vh,380px);display:flex;justify-content:center;align-items:center;background:linear-gradient(#eff3ee,#e3ebe6);overflow:hidden}.frame img{max-width:100%;height:100%;object-fit:contain;display:block}.crop img{height:235%;max-width:none;align-self:flex-start;transform:translateY(-1.5%)}.ref .frame{background:white;padding:7px}.ref img{max-width:100%}figcaption{padding:10px 13px;text-align:center;line-height:1.5}figcaption strong{font-size:16px}figcaption small{display:block;font-variant-numeric:tabular-nums}.panel{background:white;border:1px solid #dce6df;border-radius:15px;margin:12px 0;padding:15px 18px}.votes{gap:7px;flex-wrap:nowrap}.votes button{min-width:65px}.votes span{font-weight:750;margin-right:5px}.votes button[aria-pressed=true]{background:#107359}.note{padding:16px 19px;border-radius:13px;margin:12px 0;background:#e0eee3}.note p{color:#224f40;margin-top:6px;font-size:15px}.tags{font-size:13px;color:#275648}nav{margin:14px 0}.report,details{background:white;border:1px solid #dce6df;border-radius:14px;padding:16px 19px;margin-top:12px}summary{cursor:pointer;font-weight:700}details p,.report p{margin-top:8px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:9px 8px;vertical-align:top;border-bottom:1px solid #e5eae5}th{color:#436b5c}tbody tr:last-child td{border:none}.logs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}.logs div{background:#f2f6f3;padding:12px;border-radius:12px}.logs p{font-size:13px}.logs b{display:block;font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.metric{padding:12px;background:#edf4ef;border-radius:10px;color:#345d4c}.metric b{display:block;font:700 22px monospace;color:#103e2f}.num{font:600 13px ui-monospace,monospace;color:#1f705a}textarea{margin-top:10px;width:100%;min-height:128px;border:1px solid #d6e0db;color:#24463b;background:#f8fbf8;border-radius:8px;padding:12px}footer{margin:22px 0}a{color:#12684d}#notice{color:#116349;font-size:13px}*[hidden]{display:none!important}
+@media(max-width:860px){.four{grid-template-columns:1fr 1fr}.panel{justify-content:center}.votes{width:100%;justify-content:space-between}.votes span{flex:1}.tabs,.picks{gap:5px}.votes button{min-width:68px}.logs{grid-template-columns:1fr}.frame{height:clamp(210px,29vh,305px)}}
+@media(max-width:600px){header{padding:13px 0}.top{padding:14px}header strong{font-size:15px}p,.sub,small{font-size:13px}.cards{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.cards .ref{grid-column:1/-1;display:flex;align-items:center;justify-content:center}.ref .frame{height:133px}.frame{height:clamp(180px,27vh,248px)}.four figure:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:center}.four figure:last-child .frame{height:160px;width:48%}figcaption{padding:7px 4px}figcaption strong{font-size:14px}.votes button{padding:8px;min-width:45px}.votes span{font-size:14px}.mainhead h2{font-size:17px}.metrics{grid-template-columns:1fr}.metric{display:flex;justify-content:space-between;align-items:center}.picks button{padding:5px 7px;min-width:38px}.panel{padding:13px}.note,details,.report{padding:13px}button,select{font-size:13px;padding:7px 10px}.row{gap:7px}td,th{padding:7px 4px;font-size:13px}.mainhead{margin-top:12px}.mainhead .tabs button{padding:6px 9px}}
+</style></head>
+<body><main>
+<header><strong>SKIN LAB <span>3.7</span></strong><div class="tabs"><span class="num" id="status"></span><button id="toResults">선택 기록 보기</button></div></header>
+<section class="top">
+<div class="row"><div><h1>어느 쪽이 더 마음에 드나요?</h1><p>완성도와 원화 재현도를 따로 골라 주세요. 후보 순서는 그림마다 달라져요.</p></div>
+<select id="filter" aria-label="원화 묶음"><option value="delta">바뀐 8장 먼저</option><option value="all">전체 18장</option><option value="old">기존 원화 6장</option><option value="dev">창작 원화 12장</option></select></div>
+<div class="picks" id="picks"></div><div class="line"><div id="progress"></div></div>
+</section>
+<div class="row mainhead"><h2 id="title"></h2><div class="tabs"><button id="front">앞면</button><button id="back">뒷면</button><button id="face">얼굴 확대</button><button id="art">원화 숨기기</button></div></div>
+<div class="cards" id="cards"></div>
+<div class="panel" id="panel"><div class="votes" id="finish"></div><div class="votes" id="fit"></div></div>
+<div class="note" hidden id="analysis"><h3 id="caption"></h3><p id="note"></p><div class="logs" id="logs"></div>
+<details><summary>어떤 설명이 달라졌나요?</summary><div class="scroll"><table><thead><tr><th>항목</th><th>3.6 자동</th><th>3.7 자동</th></tr></thead><tbody id="fields"></tbody></table></div></details>
+<p class="tags">점수는 CLIP 원화 유사도예요. 앞면과 뒷면을 2 대 1로 반영했고, 뒷면은 정면에서 추정했어요. 검토 참고본은 이전에 직접 고친 설명을 적용한 결과예요.</p></div>
+<nav><div class="tabs"><button id="prev">← 이전</button><button id="next" class="dark">다음 →</button></div><button id="reveal">이번 그림 결과 공개</button></nav>
+<p id="hint"></p>
+<section class="report" id="report" hidden><div class="row"><h2>내 선택 기록</h2><div class="tabs"><button id="copy">결과 복사</button><button id="save">기록 저장</button></div></div>
+<p>묶음에 관계없이 모든 그림의 선택을 집계해요. 결과를 본 뒤 고른 항목에는 별표가 붙어요.</p><textarea id="text" readonly aria-label="선택 결과"></textarea><div id="notice" role="status"></div></section>
+<details id="methods"><summary>실험 결과와 남은 문제 보기 · 버전 정보 포함</summary>
+<div class="metrics"><div class="metric">기존 대표 오류 수정<b>2 / 3</b></div><div class="metric">창작 원화의 대상 특징 발견<b>3 → 6 / 6</b></div><div class="metric">반례에 잘못 추가<b>0 / 6</b></div></div>
+<p>원화별로 기초 스킨과 그리기 규칙을 고정했어요. 두 자동 결과는 원화 설명만 달라요. 3.6으로 다시 읽은 설명을 기준으로 3.7은 눈·목·하의를 확대하고 CLIP으로 부위별 표현을 대조했어요. 눈가리개는 띠가 이어지는지, 치마는 옷단 뒤로 폭이 좁아지는지도 검사해요.</p>
+<p>새로 만든 12장의 주된 특징을 미리 정했어요. 눈가리개·후드·치마가 있는 그림 각 두 장과 안경·목도리·바지 등 반례 각 두 장이에요. 대상 특징이 설명에 들어갔는지를 집계했어요. 예전부터 맞힌 세 장도 포함되며, 다른 속성의 오인식이나 완성도는 따로 봐야 해요. 개발에 사용한 한 가지 그림체의 소규모 실험이에요.</p>
+<div class="scroll"><table><thead><tr><th>그림</th><th>3.6 평균</th><th>3.7 평균</th><th>변경</th></tr></thead><tbody><tr><td>기존 6장</td><td>0.5738</td><td>0.5828</td><td>3장</td></tr><tr><td>새 원화 12장</td><td>0.5727</td><td>0.5831</td><td>5장</td></tr></tbody></table></div>
+<p>기존 원화 06에서 이번에 다시 읽은 3.6 설명이 지난 재생 실험과 달라져 기준 점수가 바뀌었어요. 평균은 선호도나 확률이 아니에요. 8장 중 7장은 유사도가 올랐고 창작 02는 내려갔어요. 바뀐 픽셀은 그림마다 한 부위에만 있었어요.</p>
+<p>기존 04는 접힌 후드를 목도리로 잘못 읽고, 창작 05·08은 전신을 상반신으로 판단했어요. 창작 02의 남색 눈가리개는 그리기 규칙에서 진회색으로 표현돼요. 그림이 같은 10장은 선택 집계에서 뺐어요.</p></details>
+<footer>이 파일은 오프라인 비교용이에요. 창을 닫기 전에 선택 기록을 저장해 주세요. 이전 실험의 참고 원화 출처는 <a href="https://frieren-anime.jp/character/" target="_blank" rel="noreferrer">장송의 프리렌</a>과 <a href="https://jujutsukaisen.jp/character/shibuyajihen.php" target="_blank" rel="noreferrer">주술회전</a>이에요. 비공식 실험 자료입니다.</footer>
+</main>
+<script>
+const db=/*DATA*/null;
+const by=id=>document.getElementById(id),items=db.items,make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const fields={hair:'머리',eyes:'눈',headwear:'머리 장식',top:'상의',inner:'안쪽 옷',bottom:'하의',shoes:'신발',accessory:'기타'},areas={eyes:'눈 주변',neck:'목과 어깨',lower:'하의'},verbs={apply:'반영',hold:'보류',keep:'유지',hidden:'가려짐'},names={old:'3.6',new:'3.7',same:'차이 없음',manual:'검토 참고본'};
+const order={},votes={},seen=new Set(),changed=d=>d.versions.old.id!==d.versions.new.id,done=d=>votes[d.code].every(Boolean);
+const diff=items.filter(changed);
+for(const d of items){votes[d.code]=[null,null];order[d.code]=(Math.random()<.5)?['new','old']:['old','new']}
+const pressed=(el,v)=>el.setAttribute('aria-pressed',String(v));
+let mode='delta',id=0,view='front',open=false,hideArt=false;
+const rows=()=>items.filter(d=>mode==='delta'?changed(d):mode==='dev'?d.dev:mode==='old'?!d.dev:true);
+const current=()=>rows()[id], code=d=>d.dev?'창작 '+d.code.slice(1):'기존 '+d.code;
+function results(){
+ let lines=['Skin Lab 3.7 · 완성도 / 원화 재현도'];
+ for(const d of diff)if(votes[d.code].some(Boolean))lines.push(code(d)+' '+d.name+'  '+votes[d.code].map(v=>v?names[v.key]+(v.seen?' *':''):'미선택').join(' / '));
+ for(const j of [0,1]){
+  const all=diff.map(d=>votes[d.code][j]).filter(Boolean);
+  lines.push((j?'원화 재현도':'완성도')+'  '+['old','new','same'].map(k=>names[k]+' '+all.filter(v=>v.key===k).length+'표').join(' · '));
+ }
+ if(diff.some(d=>votes[d.code].some(v=>v&&v.seen))) lines.push('* 결과 공개 후 선택');
+ return lines.join('\n');
+}
+function displayCard(url,title,caption,ref=false){
+ const card=make('figure',undefined,ref?'card ref':'card'),frame=make('div',undefined,'frame'+(!ref&&view==='face'?' crop':''));
+ const img=make('img');img.alt=title;
+ if(!ref||!hideArt){img.src='data:image/png;base64,'+url;frame.append(img)}
+ else frame.append(make('span','원화 숨김','sub'));
+ const label=make('figcaption');label.append(make('strong',title),make('small',caption));card.append(frame,label);by('cards').append(card);
+}
+function pick(j,key){
+ const d=current();
+ if(!changed(d))return;
+ const v=votes[d.code],already=v[j]&&v[j].key===key;
+ v[j]=already?null:{key,seen:seen.has(d.code)};
+ draw();
+}
+function jump(i){id=i;open=false;by('report').hidden=true;by('notice').textContent='';draw()}
+function draw(){
+ const d=current(),list=rows(),v=votes[d.code],keys=order[d.code],same=!changed(d);
+ if(open)seen.add(d.code);
+ const finished=diff.filter(done).length;
+ by('status').textContent='선택 완료 '+finished+' / '+diff.length;
+ by('progress').style.width=100*finished/diff.length+'%';
+ by('picks').replaceChildren();
+ list.forEach((o,i)=>{const b=make('button',o.code.toUpperCase(),done(o)?'done':'');pressed(b,id===i);b.onclick=()=>jump(i);b.title=code(o)+' '+o.name;by('picks').append(b)});
+ by('title').textContent=code(d)+'　'+(d.dev&&!open?'원화 비교':d.name);
+ for(const k of ['front','back','face'])pressed(by(k),k===view);
+ by('art').textContent=hideArt?'원화 보기':'원화 숨기기';
+ by('cards').className='cards'+(open&&d.versions.manual?' four':'');
+ by('cards').replaceChildren();displayCard(d.art,'참고 원화',d.dev?'창작 원화':'기존 원화',true);
+ const choices=open&&d.versions.manual?[...keys,'manual']:keys;
+ choices.forEach((k,j)=>{
+  const a=d.versions[k];
+  displayCard(db.renders[a.id][view==='back'?1:0],k==='manual'?names.manual:'후보 '+'AB'[j]+(open?' · '+names[k]:''),open?'CLIP  '+a.score.toFixed(4):'Classic · 64 × 64');
+ });
+ by('panel').hidden=same;
+ for(const [j,target] of ['finish','fit'].entries()){
+  const n=by(target);n.replaceChildren(make('span',j?'원화 재현도':'완성도'));
+  [...keys,'same'].forEach((k,i)=>{const b=make('button',i===2?'차이 없음':'후보 '+'AB'[i]);pressed(b,!!v[j]&&v[j].key===k);b.onclick=()=>pick(j,k);n.append(b)});
+ }
+ by('analysis').hidden=!open;
+ by('reveal').textContent=open?'결과 숨기기':'이번 그림 결과 공개';
+ if(open){
+  const counts=d.changes;
+  by('caption').textContent=d.name+'　'+(same?'픽셀 동일':Object.entries({head:'머리',coat:'상의·팔',legs:'하의·신발'}).filter(([k])=>counts[k]).map(([k,t])=>t+' '+counts[k]+'픽셀 변경').join(' · '));
+  by('note').textContent=d.note;by('logs').replaceChildren();by('fields').replaceChildren();
+  for(const [k,t] of Object.entries(areas)){
+   const entry=d.audit.regions[k],box=make('div');
+   box.append(make('b',t+' · '+(entry?verbs[entry.action]:'검사 생략')),make('p',entry?entry.reason:'전신으로 읽지 못해 하의를 검사하지 않았어요.'));
+   by('logs').append(box);
+  }
+  for(const [k,t] of Object.entries(fields)){
+   const tr=make('tr'),a=d.audit.baseline[k],b=d.audit.description[k];tr.append(make('td',t),make('td',a),make('td',b));
+   if(a!==b)tr.children[2].style.fontWeight='bold';by('fields').append(tr);
+  }
+ }
+ by('hint').textContent=same?'두 결과의 픽셀이 같아서 투표를 생략했어요. 결과 공개에서 판독 내용을 볼 수 있어요.':(seen.has(d.code)?'지금부터 이 그림의 선택에는 결과를 보고 골랐다는 표시가 붙어요.':'다시 누르면 선택이 취소돼요. 원화를 숨기면 스킨의 완성도에 집중할 수 있어요.');
+ by('prev').disabled=id===0;by('next').textContent=id===list.length-1?'선택 기록 보기':'다음 →';
+ by('text').value=results();
+}
+function report(){
+ const d=current();if(votes[d.code].some(Boolean))seen.add(d.code);
+ by('report').hidden=false;by('text').value=results();by('report').scrollIntoView({block:'nearest'});
+}
+by('filter').onchange=e=>{mode=e.target.value;jump(0)};
+by('prev').onclick=()=>{if(id>0)jump(id-1)};
+by('next').onclick=()=>id+1<rows().length?jump(id+1):report();
+by('toResults').onclick=report;
+by('art').onclick=()=>{hideArt=!hideArt;draw()};
+by('reveal').onclick=()=>{open=!open;draw()};
+for(const k of ['front','back','face'])by(k).onclick=()=>{view=k;draw()};
+by('copy').onclick=async()=>{
+ const n=by('text');n.focus();n.select();
+ try{await navigator.clipboard.writeText(n.value);by('notice').textContent='선택 기록을 복사했어요.'}
+ catch(e){by('notice').textContent='선택한 문장을 Ctrl+C 또는 복사 메뉴로 복사해 주세요.'}
+};
+by('save').onclick=()=>{
+ const link=make('a');link.download='SkinLab_3_7_Choices.txt';link.href='data:text/plain;charset=utf-8,'+encodeURIComponent('\uFEFF'+results());link.click();
+};
+draw();
+</script></body></html>

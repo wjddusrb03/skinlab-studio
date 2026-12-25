@@ -1,0 +1,16 @@
+{
+ "clothing": {
+  "detail": 7,
+  "clean": 1,
+  "tie": 4
+ },
+ "overall": {
+  "detail": 7,
+  "clean": 1,
+  "tie": 4
+ },
+ "mask": {
+  "clean": 6,
+  "detail": 10
+ }
+}

@@ -1,0 +1,6 @@
+[
+  {"part":"jacket","face":"front","box":[3,1,4,12],"color":"#573C42"},
+  {"part":"jacket","face":"front","box":[4,1,5,12],"color":"#EFDCC1"},
+  {"part":"right_sleeve","face":"front","box":[0,9,4,10],"color":"#FCF9EA"},
+  {"part":"left_sleeve","face":"front","box":[0,9,4,10],"color":"#FCF9EA"}
+]
